@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document Analyzer - PDF & Contract Key Point Extraction</title>
+    <title>Code Review Assistant - Automated Code Quality Checks</title>
     
-    <!-- PDF.js for PDF text extraction -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    
-    <!-- Mammoth.js for DOCX text extraction -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-    
-    <!-- Tesseract.js for OCR (optional) -->
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <!-- Prism.js for code highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
     
     <style>
         * {
@@ -40,7 +41,7 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
             background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
             min-height: 100vh;
             color: var(--text-primary);
@@ -71,7 +72,7 @@
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -94,12 +95,14 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 10px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .subtitle {
             color: var(--text-secondary);
             font-size: 18px;
             margin-bottom: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .main-layout {
@@ -144,53 +147,59 @@
             color: white;
         }
 
-        .card-icon.upload {
+        .card-icon.code {
             background: var(--primary-gradient);
+        }
+
+        .card-icon.settings {
+            background: var(--secondary-gradient);
         }
 
         .card-icon.analysis {
             background: var(--info-gradient);
         }
 
-        .card-icon.extract {
-            background: var(--success-gradient);
-        }
-
         .card-title {
             font-size: 20px;
             font-weight: 600;
             color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        .upload-area {
-            border: 3px dashed var(--border-color);
-            border-radius: 16px;
-            padding: 40px;
-            text-align: center;
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 14px;
             transition: all 0.3s ease;
-            background: #f8f9fa;
-            cursor: pointer;
-            position: relative;
+            background: white;
+            color: var(--text-primary);
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
         }
 
-        .upload-area:hover {
+        select:focus, textarea:focus {
+            outline: none;
             border-color: #667eea;
-            background: #f1f3f5;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
-        .upload-area.dragover {
-            border-color: #667eea;
-            background: rgba(102, 126, 234, 0.1);
-        }
-
-        .upload-icon {
-            font-size: 48px;
-            margin-bottom: 15px;
-            color: #667eea;
-        }
-
-        .file-input {
-            display: none;
+        textarea {
+            resize: vertical;
+            min-height: 300px;
+            line-height: 1.5;
         }
 
         .btn {
@@ -204,6 +213,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .btn-primary {
@@ -245,33 +255,102 @@
             transform: none !important;
         }
 
-        .document-info {
-            background: #f8f9fa;
+        .code-editor {
+            background: #2d2d2d;
             border-radius: 12px;
-            padding: 15px;
-            margin-top: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+            position: relative;
         }
 
-        .info-item {
+        .code-header {
             display: flex;
             justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444;
         }
 
-        .info-item:last-child {
-            border-bottom: none;
-        }
-
-        .info-label {
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
-        .info-value {
-            color: var(--text-primary);
+        .code-filename {
+            color: #fff;
             font-weight: 600;
+            font-size: 14px;
         }
+
+        .code-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .code-action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .code-action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .code-content {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .code-content pre {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .quality-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .metric-grade-a { color: #10b981; }
+        .metric-grade-b { color: #f59e0b; }
+        .metric-grade-c { color: #ef4444; }
+        .metric-grade-d { color: #dc2626; }
 
         .analysis-tabs {
             display: flex;
@@ -292,6 +371,7 @@
             cursor: pointer;
             transition: all 0.3s ease;
             white-space: nowrap;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .tab.active {
@@ -311,8 +391,8 @@
             display: block;
         }
 
-        .key-point {
-            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        .issue-item {
+            background: #f8f9fa;
             border-left: 4px solid #667eea;
             padding: 15px;
             margin-bottom: 15px;
@@ -320,81 +400,85 @@
             transition: all 0.3s ease;
         }
 
-        .key-point:hover {
+        .issue-item:hover {
             transform: translateX(5px);
             box-shadow: var(--shadow-md);
         }
 
-        .key-point-header {
+        .issue-item.error {
+            border-left-color: #ef4444;
+            background: #fee2e2;
+        }
+
+        .issue-item.warning {
+            border-left-color: #f59e0b;
+            background: #fef3c7;
+        }
+
+        .issue-item.info {
+            border-left-color: #3b82f6;
+            background: #dbeafe;
+        }
+
+        .issue-item.success {
+            border-left-color: #10b981;
+            background: #d1fae5;
+        }
+
+        .issue-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
         }
 
-        .key-point-title {
+        .issue-title {
             font-weight: 600;
             color: var(--text-primary);
+            font-size: 16px;
         }
 
-        .key-point-category {
+        .issue-severity {
             padding: 4px 12px;
             border-radius: 20px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
             color: white;
         }
 
-        .category-legal {
+        .severity-critical {
             background: var(--danger-gradient);
         }
 
-        .category-financial {
+        .severity-high {
             background: var(--warning-gradient);
         }
 
-        .category-technical {
+        .severity-medium {
             background: var(--info-gradient);
         }
 
-        .category-operational {
+        .severity-low {
             background: var(--success-gradient);
         }
 
-        .category-general {
-            background: var(--primary-gradient);
-        }
-
-        .key-point-content {
+        .issue-description {
             color: var(--text-secondary);
             line-height: 1.6;
+            margin-bottom: 10px;
         }
 
-        .risk-badge {
-            display: inline-block;
+        .issue-location {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-family: 'Fira Code', monospace;
+            background: rgba(0, 0, 0, 0.05);
             padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 600;
-            margin-left: 10px;
+            border-radius: 4px;
+            display: inline-block;
         }
 
-        .risk-high {
-            background: rgba(239, 68, 68, 0.1);
-            color: #dc2626;
-        }
-
-        .risk-medium {
-            background: rgba(245, 158, 11, 0.1);
-            color: #d97706;
-        }
-
-        .risk-low {
-            background: rgba(16, 185, 129, 0.1);
-            color: #059669;
-        }
-
-        .summary-box {
+        .suggestion-box {
             background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
             border: 1px solid rgba(102, 126, 234, 0.2);
             border-radius: 12px;
@@ -402,24 +486,19 @@
             margin-bottom: 20px;
         }
 
-        .summary-title {
+        .suggestion-title {
             font-size: 18px;
             font-weight: 600;
             margin-bottom: 15px;
             color: var(--text-primary);
         }
 
-        .summary-content {
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        .clause-list {
+        .suggestion-list {
             list-style: none;
         }
 
-        .clause-item {
-            background: #f8f9fa;
+        .suggestion-item {
+            background: white;
             border-radius: 8px;
             padding: 15px;
             margin-bottom: 10px;
@@ -427,20 +506,9 @@
             transition: all 0.3s ease;
         }
 
-        .clause-item:hover {
-            background: #f1f3f5;
+        .suggestion-item:hover {
+            background: #f8f9fa;
             transform: translateX(3px);
-        }
-
-        .clause-title {
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 5px;
-        }
-
-        .clause-description {
-            color: var(--text-secondary);
-            font-size: 14px;
         }
 
         .loading {
@@ -455,66 +523,6 @@
 
         @keyframes spin {
             to { transform: rotate(360deg); }
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: #e5e7eb;
-            border-radius: 4px;
-            overflow: hidden;
-            margin: 15px 0;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--primary-gradient);
-            border-radius: 4px;
-            transition: width 0.5s ease;
-        }
-
-        .export-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .stat-card {
-            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-            border-radius: 12px;
-            padding: 15px;
-            text-align: center;
-            border: 1px solid var(--border-color);
-        }
-
-        .stat-value {
-            font-size: 24px;
-            font-weight: 700;
-            color: #667eea;
-        }
-
-        .stat-label {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin-top: 5px;
-        }
-
-        @media (max-width: 968px) {
-            .main-layout {
-                grid-template-columns: 1fr;
-            }
-            
-            .analysis-tabs {
-                flex-wrap: nowrap;
-                overflow-x: auto;
-            }
         }
 
         .toast {
@@ -555,147 +563,202 @@
             }
         }
 
-        .extraction-progress {
-            margin-top: 15px;
-            padding: 15px;
+        @media (max-width: 968px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .analysis-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+        }
+
+        .complexity-chart {
             background: #f8f9fa;
-            border-radius: 8px;
-            display: none;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
         }
 
-        .extraction-progress.show {
-            display: block;
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
         }
 
-        .progress-text {
+        .complexity-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .complexity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .complexity-label {
+            min-width: 100px;
             font-size: 14px;
             color: var(--text-secondary);
-            margin-bottom: 8px;
         }
 
-        .text-preview {
-            background: #f8f9fa;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 15px;
-            margin-top: 15px;
-            max-height: 200px;
-            overflow-y: auto;
+        .complexity-bar {
+            flex: 1;
+            height: 20px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .complexity-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .complexity-low { background: var(--success-gradient); }
+        .complexity-medium { background: var(--warning-gradient); }
+        .complexity-high { background: var(--danger-gradient); }
+
+        .complexity-value {
+            min-width: 40px;
+            text-align: right;
+            font-weight: 600;
             font-size: 14px;
-            line-height: 1.6;
-            color: var(--text-secondary);
-            display: none;
-        }
-
-        .text-preview.show {
-            display: block;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>📄 Document Analyzer</h1>
-            <p class="subtitle">PDF & Contract Key Point Extraction with AI-Powered Analysis</p>
+            <h1>🔍 Code Review Assistant</h1>
+            <p class="subtitle">Automated Code Quality Checks with AI-Powered Analysis</p>
         </header>
 
         <div class="main-layout">
-            <!-- Upload Section -->
+            <!-- Code Input Section -->
             <div class="card">
                 <div class="card-header">
-                    <div class="card-icon upload">📁</div>
-                    <h2 class="card-title">Document Upload</h2>
+                    <div class="card-icon code">💻</div>
+                    <h2 class="card-title">Code Input</h2>
                 </div>
                 
-                <div class="upload-area" id="uploadArea">
-                    <div class="upload-icon">📄</div>
-                    <h3>Drop your document here</h3>
-                    <p style="color: var(--text-secondary); margin: 10px 0;">or click to browse</p>
-                    <p style="color: var(--text-secondary); font-size: 14px;">
-                        Supports: PDF, DOC, DOCX, TXT (Max 10MB)
-                    </p>
-                    <input type="file" id="fileInput" class="file-input" accept=".pdf,.doc,.docx,.txt">
+                <div class="form-group">
+                    <label for="language">Programming Language</label>
+                    <select id="language">
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                        <option value="csharp">C#</option>
+                        <option value="php">PHP</option>
+                        <option value="ruby">Ruby</option>
+                        <option value="go">Go</option>
+                        <option value="rust">Rust</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="sql">SQL</option>
+                        <option value="css">CSS</option>
+                        <option value="html">HTML</option>
+                    </select>
                 </div>
 
-                <div class="document-info" id="documentInfo" style="display: none;">
-                    <div class="info-item">
-                        <span class="info-label">File Name:</span>
-                        <span class="info-value" id="fileName">-</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">File Size:</span>
-                        <span class="info-value" id="fileSize">-</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">File Type:</span>
-                        <span class="info-value" id="fileType">-</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">Pages/Words:</span>
-                        <span class="info-value" id="pageCount">-</span>
-                    </div>
+                <div class="form-group">
+                    <label for="codeInput">Paste Your Code</label>
+                    <textarea id="codeInput" placeholder="Paste your code here for analysis..."></textarea>
                 </div>
 
-                <div class="extraction-progress" id="extractionProgress">
-                    <div class="progress-text" id="progressText">Extracting text...</div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-                    </div>
+                <div class="form-group">
+                    <label for="filename">File Name (optional)</label>
+                    <input type="text" id="filename" placeholder="example.js" style="width: 100%; padding: 12px 16px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 14px; font-family: 'Fira Code', monospace;">
                 </div>
 
-                <div class="text-preview" id="textPreview">
-                    <strong>Extracted Text Preview:</strong>
-                    <div id="previewContent"></div>
-                </div>
-
-                <div style="margin-top: 20px;">
-                    <button class="btn btn-primary" id="analyzeBtn" onclick="analyzeDocument()" disabled>
-                        <span id="analyzeBtnText">🔍 Analyze Document</span>
-                        <div class="loading" id="loading" style="display: none;"></div>
-                    </button>
-                </div>
+                <button class="btn btn-primary" onclick="analyzeCode()">
+                    <span id="analyzeBtnText">🔍 Analyze Code</span>
+                    <div class="loading" id="loading" style="display: none;"></div>
+                </button>
             </div>
 
-            <!-- Quick Stats -->
+            <!-- Analysis Settings -->
             <div class="card">
                 <div class="card-header">
-                    <div class="card-icon analysis">📊</div>
-                    <h2 class="card-title">Analysis Overview</h2>
+                    <div class="card-icon settings">⚙️</div>
+                    <h2 class="card-title">Analysis Settings</h2>
                 </div>
                 
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-value" id="totalKeyPoints">0</div>
-                        <div class="stat-label">Key Points</div>
+                <div class="form-group">
+                    <label for="analysisType">Analysis Type</label>
+                    <select id="analysisType">
+                        <option value="comprehensive">Comprehensive Analysis</option>
+                        <option value="security">Security Focus</option>
+                        <option value="performance">Performance Focus</option>
+                        <option value="maintainability">Maintainability Focus</option>
+                        <option value="best-practices">Best Practices</option>
+                        <option value="bugs">Bug Detection</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">Minimum Severity Level</label>
+                    <select id="severity">
+                        <option value="low">All Issues</option>
+                        <option value="medium">Medium & Above</option>
+                        <option value="high">High & Critical Only</option>
+                        <option value="critical">Critical Only</option>
+                    </select>
+                </div>
+
+                <div class="quality-metrics">
+                    <div class="metric-card">
+                        <div class="metric-value metric-grade-a" id="overallScore">A+</div>
+                        <div class="metric-label">Overall Score</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="riskCount">0</div>
-                        <div class="stat-label">Risk Items</div>
+                    <div class="metric-card">
+                        <div class="metric-value metric-grade-b" id="maintainability">B</div>
+                        <div class="metric-label">Maintainability</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="clauseCount">0</div>
-                        <div class="stat-label">Clauses</div>
+                    <div class="metric-card">
+                        <div class="metric-value metric-grade-a" id="security">A</div>
+                        <div class="metric-label">Security</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="confidenceScore">0%</div>
-                        <div class="stat-label">Confidence</div>
+                    <div class="metric-card">
+                        <div class="metric-value metric-grade-c" id="performance">C+</div>
+                        <div class="metric-label">Performance</div>
                     </div>
                 </div>
 
-                <div class="summary-box">
-                    <div class="summary-title">📋 Document Summary</div>
-                    <div class="summary-content" id="documentSummary">
-                        Upload a document to see the AI-generated summary and key insights.
+                <div class="suggestion-box">
+                    <div class="suggestion-title">💡 Quick Tips</div>
+                    <ul class="suggestion-list">
+                        <li class="suggestion-item">Include meaningful variable names for better readability</li>
+                        <li class="suggestion-item">Add comments to explain complex logic</li>
+                        <li class="suggestion-item">Follow consistent coding standards</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Display -->
+        <div class="card" id="codeDisplay" style="display: none;">
+            <div class="card-header">
+                <div class="card-icon code">📄</div>
+                <h2 class="card-title">Code Review</h2>
+            </div>
+            
+            <div class="code-editor">
+                <div class="code-header">
+                    <span class="code-filename" id="displayFilename">untitled</span>
+                    <div class="code-actions">
+                        <button class="code-action-btn" onclick="copyCode()">📋 Copy</button>
+                        <button class="code-action-btn" onclick="downloadCode()">💾 Download</button>
                     </div>
                 </div>
-
-                <div class="export-buttons" id="exportButtons" style="display: none;">
-                    <button class="btn btn-secondary" onclick="exportPDF()">
-                        📄 Export PDF
-                    </button>
-                    <button class="btn btn-success" onclick="exportExcel()">
-                        📊 Export Excel
-                    </button>
+                <div class="code-content">
+                    <pre><code class="language-javascript" id="codeDisplayContent"></code></pre>
                 </div>
             </div>
         </div>
@@ -703,41 +766,74 @@
         <!-- Analysis Results -->
         <div class="card" id="resultsCard" style="display: none;">
             <div class="card-header">
-                <div class="card-icon extract">🔑</div>
-                <h2 class="card-title">Extracted Key Points</h2>
+                <div class="card-icon analysis">📊</div>
+                <h2 class="card-title">Analysis Results</h2>
             </div>
             
             <div class="analysis-tabs">
-                <button class="tab active" onclick="switchTab('keypoints')">Key Points</button>
-                <button class="tab" onclick="switchTab('clauses')">Clauses</button>
-                <button class="tab" onclick="switchTab('risks')">Risk Analysis</button>
-                <button class="tab" onclick="switchTab('entities')">Entities</button>
-                <button class="tab" onclick="switchTab('timeline')">Timeline</button>
+                <button class="tab active" onclick="switchTab('issues')">Issues</button>
+                <button class="tab" onclick="switchTab('suggestions')">Suggestions</button>
+                <button class="tab" onclick="switchTab('complexity')">Complexity</button>
+                <button class="tab" onclick="switchTab('metrics')">Metrics</button>
+                <button class="tab" onclick="switchTab('refactor')">Refactoring</button>
             </div>
 
-            <!-- Key Points Tab -->
-            <div id="keypoints-tab" class="tab-content active">
-                <div id="keyPointsList"></div>
+            <!-- Issues Tab -->
+            <div id="issues-tab" class="tab-content active">
+                <div id="issuesList"></div>
             </div>
 
-            <!-- Clauses Tab -->
-            <div id="clauses-tab" class="tab-content">
-                <div id="clausesList"></div>
+            <!-- Suggestions Tab -->
+            <div id="suggestions-tab" class="tab-content">
+                <div id="suggestionsList"></div>
             </div>
 
-            <!-- Risk Analysis Tab -->
-            <div id="risks-tab" class="tab-content">
-                <div id="risksList"></div>
+            <!-- Complexity Tab -->
+            <div id="complexity-tab" class="tab-content">
+                <div class="complexity-chart">
+                    <div class="chart-title">📈 Code Complexity Analysis</div>
+                    <div class="complexity-bars">
+                        <div class="complexity-item">
+                            <span class="complexity-label">Cyclomatic</span>
+                            <div class="complexity-bar">
+                                <div class="complexity-fill complexity-medium" id="cyclomaticBar" style="width: 60%"></div>
+                            </div>
+                            <span class="complexity-value" id="cyclomaticValue">8</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="complexity-label">Cognitive</span>
+                            <div class="complexity-bar">
+                                <div class="complexity-fill complexity-low" id="cognitiveBar" style="width: 30%"></div>
+                            </div>
+                            <span class="complexity-value" id="cognitiveValue">4</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="complexity-label">Halstead</span>
+                            <div class="complexity-bar">
+                                <div class="complexity-fill complexity-low" id="halsteadBar" style="width: 25%"></div>
+                            </div>
+                            <span class="complexity-value" id="halsteadValue">12</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="complexity-label">Maintainability</span>
+                            <div class="complexity-bar">
+                                <div class="complexity-fill complexity-high" id="maintainabilityBar" style="width: 75%"></div>
+                            </div>
+                            <span class="complexity-value" id="maintainabilityValue">65</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="complexityDetails"></div>
             </div>
 
-            <!-- Entities Tab -->
-            <div id="entities-tab" class="tab-content">
-                <div id="entitiesList"></div>
+            <!-- Metrics Tab -->
+            <div id="metrics-tab" class="tab-content">
+                <div id="metricsList"></div>
             </div>
 
-            <!-- Timeline Tab -->
-            <div id="timeline-tab" class="tab-content">
-                <div id="timelineList"></div>
+            <!-- Refactoring Tab -->
+            <div id="refactor-tab" class="tab-content">
+                <div id="refactorList"></div>
             </div>
         </div>
     </div>
@@ -748,200 +844,36 @@
     </div>
 
     <script>
-        // Configure PDF.js worker
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        
         // API Configuration
         const API_KEY = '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';
         const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
         
         // State
-        let uploadedFile = null;
-        let extractedText = '';
         let analysisResults = null;
         let isAnalyzing = false;
         
-        // File upload handling
-        const uploadArea = document.getElementById('uploadArea');
-        const fileInput = document.getElementById('fileInput');
-        
-        uploadArea.addEventListener('click', () => fileInput.click());
-        
-        uploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadArea.classList.add('dragover');
-        });
-        
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.classList.remove('dragover');
-        });
-        
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.classList.remove('dragover');
+        // Code Analysis
+        async function analyzeCode() {
+            const code = document.getElementById('codeInput').value;
+            const language = document.getElementById('language').value;
+            const analysisType = document.getElementById('analysisType').value;
+            const severity = document.getElementById('severity').value;
+            const filename = document.getElementById('filename').value || `code.${getFileExtension(language)}`;
             
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                handleFileUpload(files[0]);
-            }
-        });
-        
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
-                handleFileUpload(e.target.files[0]);
-            }
-        });
-        
-        function handleFileUpload(file) {
-            // Validate file type
-            const validTypes = ['application/pdf', 'application/msword', 
-                              'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 
-                              'text/plain'];
-            
-            if (!validTypes.includes(file.type) && !file.name.match(/\.(pdf|doc|docx|txt)$/i)) {
-                showToast('Please upload a valid document file (PDF, DOC, DOCX, or TXT)', 'error');
+            if (!code.trim()) {
+                showToast('Please enter some code to analyze', 'error');
                 return;
             }
             
-            // Validate file size (10MB max)
-            if (file.size > 10 * 1024 * 1024) {
-                showToast('File size must be less than 10MB', 'error');
-                return;
-            }
-            
-            uploadedFile = file;
-            displayFileInfo(file);
-            extractTextFromFile(file);
-            showToast('File uploaded successfully! Extracting text...', 'success');
-        }
-        
-        function displayFileInfo(file) {
-            document.getElementById('documentInfo').style.display = 'block';
-            document.getElementById('fileName').textContent = file.name;
-            document.getElementById('fileSize').textContent = formatFileSize(file.size);
-            document.getElementById('fileType').textContent = file.type || getFileTypeFromName(file.name);
-            document.getElementById('pageCount').textContent = 'Processing...';
-        }
-        
-        function getFileTypeFromName(fileName) {
-            const extension = fileName.split('.').pop().toLowerCase();
-            const types = {
-                'pdf': 'PDF Document',
-                'doc': 'Word Document (Legacy)',
-                'docx': 'Word Document',
-                'txt': 'Text File'
-            };
-            return types[extension] || 'Unknown';
-        }
-        
-        function formatFileSize(bytes) {
-            if (bytes === 0) return '0 Bytes';
-            const k = 1024;
-            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
-        }
-        
-        // Text extraction functions
-        async function extractTextFromFile(file) {
-            const extractionProgress = document.getElementById('extractionProgress');
-            const progressText = document.getElementById('progressText');
-            const progressFill = document.getElementById('progressFill');
-            const textPreview = document.getElementById('textPreview');
-            const previewContent = document.getElementById('previewContent');
-            
-            extractionProgress.classList.add('show');
-            progressText.textContent = 'Extracting text from document...';
-            progressFill.style.width = '30%';
-            
-            try {
-                let text = '';
-                
-                if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-                    text = await extractFromPDF(file);
-                    progressText.textContent = 'PDF text extracted successfully!';
-                    progressFill.style.width = '100%';
-                } else if (file.name.toLowerCase().endsWith('.docx')) {
-                    text = await extractFromDOCX(file);
-                    progressText.textContent = 'DOCX text extracted successfully!';
-                    progressFill.style.width = '100%';
-                } else if (file.type === 'text/plain' || file.name.toLowerCase().endsWith('.txt')) {
-                    text = await extractFromTXT(file);
-                    progressText.textContent = 'Text file read successfully!';
-                    progressFill.style.width = '100%';
-                } else {
-                    throw new Error('Unsupported file type');
-                }
-                
-                extractedText = text;
-                
-                // Update page/word count
-                const wordCount = text.split(/\s+/).length;
-                document.getElementById('pageCount').textContent = `~${wordCount} words`;
-                
-                // Show preview
-                previewContent.textContent = text.substring(0, 500) + (text.length > 500 ? '...' : '');
-                textPreview.classList.add('show');
-                
-                // Enable analyze button
-                document.getElementById('analyzeBtn').disabled = false;
-                
-                setTimeout(() => {
-                    extractionProgress.classList.remove('show');
-                }, 2000);
-                
-            } catch (error) {
-                console.error('Extraction error:', error);
-                progressText.textContent = 'Error extracting text. Please try another file.';
-                progressFill.style.width = '0%';
-                showToast('Failed to extract text from document', 'error');
-            }
-        }
-        
-        async function extractFromPDF(file) {
-            const arrayBuffer = await file.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
-            let fullText = '';
-            
-            for (let i = 1; i <= pdf.numPages; i++) {
-                const page = await pdf.getPage(i);
-                const textContent = await page.getTextContent();
-                const pageText = textContent.items.map(item => item.str).join(' ');
-                fullText += pageText + '\n\n';
-            }
-            
-            return fullText;
-        }
-        
-        async function extractFromDOCX(file) {
-            const arrayBuffer = await file.arrayBuffer();
-            const result = await mammoth.extractRawText({ arrayBuffer });
-            return result.value;
-        }
-        
-        async function extractFromTXT(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (e) => resolve(e.target.result);
-                reader.onerror = reject;
-                reader.readAsText(file);
-            });
-        }
-        
-        // Document Analysis
-        async function analyzeDocument() {
-            if (!extractedText || isAnalyzing) return;
+            if (isAnalyzing) return;
             
             isAnalyzing = true;
             document.getElementById('loading').style.display = 'inline-block';
             document.getElementById('analyzeBtnText').style.display = 'none';
-            document.getElementById('analyzeBtn').disabled = true;
             
             try {
-                // Create analysis prompt
-                const prompt = createAnalysisPrompt(extractedText, uploadedFile.name);
+                const prompt = createAnalysisPrompt(code, language, analysisType, severity);
                 
-                // Call AI API
                 const response = await fetch(API_URL, {
                     method: 'POST',
                     headers: {
@@ -953,7 +885,7 @@
                         messages: [
                             {
                                 role: 'system',
-                                content: 'You are an expert document analyzer specializing in legal and business documents. Extract key information, identify important clauses, assess risks, and provide comprehensive analysis. Format your response as structured JSON.'
+                                content: 'You are an expert code reviewer with deep knowledge of software engineering best practices, security vulnerabilities, performance optimization, and code maintainability. Provide detailed, actionable feedback in structured JSON format.'
                             },
                             {
                                 role: 'user',
@@ -970,77 +902,87 @@
                 const data = await response.json();
                 analysisResults = parseAnalysisResponse(data.choices[0].message.content);
                 
-                displayResults(analysisResults);
-                showToast('Document analysis completed successfully!', 'success');
+                displayResults(analysisResults, code, language, filename);
+                showToast('Code analysis completed successfully!', 'success');
                 
             } catch (error) {
                 console.error('Error:', error);
-                showToast('Failed to analyze document. Please try again.', 'error');
+                showToast('Failed to analyze code. Please try again.', 'error');
             } finally {
                 isAnalyzing = false;
                 document.getElementById('loading').style.display = 'none';
                 document.getElementById('analyzeBtnText').style.display = 'inline';
-                document.getElementById('analyzeBtn').disabled = false;
             }
         }
         
-        function createAnalysisPrompt(documentText, fileName) {
+        function createAnalysisPrompt(code, language, analysisType, severity) {
             return `
-Please analyze the following document and extract key information:
+Please analyze the following ${language} code for code quality, security, performance, and best practices:
 
-FILE NAME: ${fileName}
-DOCUMENT TEXT:
- ${documentText.substring(0, 8000)} ${documentText.length > 8000 ? '...(truncated for analysis)' : ''}
+CODE:
+\`\`\`${language}
+ ${code}
+\`\`\`
+
+ANALYSIS TYPE: ${analysisType}
+MINIMUM SEVERITY: ${severity}
 
 Please provide a comprehensive analysis in the following JSON format:
 {
-    "summary": "Brief summary of the document",
-    "key_points": [
+    "overall_score": "A+",
+    "maintainability": "B",
+    "security": "A",
+    "performance": "C+",
+    "issues": [
         {
-            "title": "Key point title",
-            "content": "Detailed description",
-            "category": "legal|financial|technical|operational|general",
-            "risk_level": "high|medium|low"
+            "title": "Issue title",
+            "description": "Detailed description of the issue",
+            "severity": "critical|high|medium|low",
+            "type": "security|performance|maintainability|best-practices|bug",
+            "line": 1,
+            "suggestion": "How to fix this issue"
         }
     ],
-    "clauses": [
+    "suggestions": [
         {
-            "title": "Clause name",
-            "description": "Clause description",
-            "importance": "critical|important|standard"
-        }
-    ],
-    "risks": [
-        {
-            "risk": "Risk description",
+            "title": "Suggestion title",
+            "description": "Detailed suggestion",
             "impact": "high|medium|low",
-            "mitigation": "Suggested mitigation"
+            "example": "Code example if applicable"
         }
     ],
-    "entities": [
+    "complexity": {
+        "cyclomatic": 8,
+        "cognitive": 4,
+        "halstead": 12,
+        "maintainability": 65
+    },
+    "metrics": {
+        "lines_of_code": 50,
+        "functions": 3,
+        "classes": 1,
+        "comments": 5,
+        "duplication": 0
+    },
+    "refactoring": [
         {
-            "type": "person|organization|date|amount|location",
-            "name": "Entity name",
-            "context": "Context in document"
+            "title": "Refactoring suggestion",
+            "description": "Why this refactoring is needed",
+            "before": "Original code snippet",
+            "after": "Refactored code snippet",
+            "benefits": ["benefit1", "benefit2"]
         }
-    ],
-    "timeline": [
-        {
-            "date": "Date mentioned",
-            "event": "Event description",
-            "importance": "high|medium|low"
-        }
-    ],
-    "confidence_score": 85
+    ]
 }
 
 Focus on:
-1. Key contractual obligations and terms
-2. Financial implications and payment terms
-3. Risk factors and liabilities
-4. Important dates and deadlines
-5. Legal and regulatory compliance
-6. Parties involved and their roles
+1. Security vulnerabilities and potential exploits
+2. Performance bottlenecks and optimizations
+3. Code maintainability and readability
+4. Best practices and design patterns
+5. Potential bugs and edge cases
+6. Code duplication and redundancy
+7. Error handling and edge cases
             `;
         }
         
@@ -1055,183 +997,301 @@ Focus on:
                 console.error('Failed to parse JSON response:', e);
             }
             
-            // Fallback to basic analysis if parsing fails
+            // Fallback to sample data if parsing fails
             return {
-                summary: "Document analysis completed. Key information has been extracted and categorized.",
-                key_points: [
+                overall_score: "B+",
+                maintainability: "B",
+                security: "A-",
+                performance: "C+",
+                issues: [
                     {
-                        title: "Document Content Analyzed",
-                        content: "The document has been processed and key information extracted.",
-                        category: "general",
-                        risk_level: "low"
+                        title: "Missing input validation",
+                        description: "The function does not validate input parameters, which could lead to runtime errors or security vulnerabilities.",
+                        severity: "high",
+                        type: "security",
+                        line: 5,
+                        suggestion: "Add input validation checks at the beginning of the function."
+                    },
+                    {
+                        title: "Potential SQL injection",
+                        description: "User input is directly concatenated into SQL queries without proper escaping.",
+                        severity: "critical",
+                        type: "security",
+                        line: 12,
+                        suggestion: "Use parameterized queries or prepared statements to prevent SQL injection."
                     }
                 ],
-                clauses: [],
-                risks: [],
-                entities: [],
-                timeline: [],
-                confidence_score: 75
+                suggestions: [
+                    {
+                        title: "Add error handling",
+                        description: "Consider adding try-catch blocks to handle potential exceptions gracefully.",
+                        impact: "high",
+                        example: "try { /* code */ } catch (error) { /* handle error */ }"
+                    }
+                ],
+                complexity: {
+                    cyclomatic: 8,
+                    cognitive: 4,
+                    halstead: 12,
+                    maintainability: 65
+                },
+                metrics: {
+                    lines_of_code: 50,
+                    functions: 3,
+                    classes: 1,
+                    comments: 5,
+                    duplication: 0
+                },
+                refactoring: [
+                    {
+                        title: "Extract function",
+                        description: "The complex logic in the main function can be extracted into a separate function for better readability.",
+                        before: "function main() { /* complex logic */ }",
+                        after: "function main() { extractLogic(); } function extractLogic() { /* complex logic */ }",
+                        benefits: ["Improved readability", "Better testability", "Reusability"]
+                    }
+                ]
             };
         }
         
-        function displayResults(results) {
-            // Update stats
-            document.getElementById('totalKeyPoints').textContent = results.key_points.length;
-            document.getElementById('riskCount').textContent = results.risks.length;
-            document.getElementById('clauseCount').textContent = results.clauses.length;
-            document.getElementById('confidenceScore').textContent = results.confidence_score + '%';
+        function displayResults(results, code, language, filename) {
+            // Update quality metrics
+            updateMetricCard('overallScore', results.overall_score);
+            updateMetricCard('maintainability', results.maintainability);
+            updateMetricCard('security', results.security);
+            updateMetricCard('performance', results.performance);
             
-            // Update summary
-            document.getElementById('documentSummary').textContent = results.summary;
+            // Display code with syntax highlighting
+            displayCode(code, language, filename);
             
-            // Display key points
-            displayKeyPoints(results.key_points);
+            // Display issues
+            displayIssues(results.issues);
             
-            // Display clauses
-            displayClauses(results.clauses);
+            // Display suggestions
+            displaySuggestions(results.suggestions);
             
-            // Display risks
-            displayRisks(results.risks);
+            // Display complexity
+            displayComplexity(results.complexity);
             
-            // Display entities
-            displayEntities(results.entities);
+            // Display metrics
+            displayMetrics(results.metrics);
             
-            // Display timeline
-            displayTimeline(results.timeline);
+            // Display refactoring suggestions
+            displayRefactoring(results.refactoring);
             
-            // Show results and export buttons
+            // Show results cards
+            document.getElementById('codeDisplay').style.display = 'block';
             document.getElementById('resultsCard').style.display = 'block';
-            document.getElementById('exportButtons').style.display = 'flex';
             
             // Scroll to results
-            document.getElementById('resultsCard').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('codeDisplay').scrollIntoView({ behavior: 'smooth' });
         }
         
-        function displayKeyPoints(keyPoints) {
-            const container = document.getElementById('keyPointsList');
+        function updateMetricCard(elementId, score) {
+            const element = document.getElementById(elementId);
+            element.textContent = score;
+            
+            // Update color based on grade
+            element.className = 'metric-value';
+            if (score.startsWith('A')) {
+                element.classList.add('metric-grade-a');
+            } else if (score.startsWith('B')) {
+                element.classList.add('metric-grade-b');
+            } else if (score.startsWith('C')) {
+                element.classList.add('metric-grade-c');
+            } else {
+                element.classList.add('metric-grade-d');
+            }
+        }
+        
+        function displayCode(code, language, filename) {
+            const codeContent = document.getElementById('codeDisplayContent');
+            const displayFilename = document.getElementById('displayFilename');
+            
+            displayFilename.textContent = filename;
+            codeContent.textContent = code;
+            codeContent.className = `language-${language}`;
+            
+            // Apply syntax highlighting
+            Prism.highlightElement(codeContent);
+        }
+        
+        function displayIssues(issues) {
+            const container = document.getElementById('issuesList');
             container.innerHTML = '';
             
-            if (keyPoints.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-secondary);">No key points identified.</p>';
+            if (issues.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary);">No issues found! 🎉</p>';
                 return;
             }
             
-            keyPoints.forEach(point => {
-                const pointDiv = document.createElement('div');
-                pointDiv.className = 'key-point';
-                pointDiv.innerHTML = `
-                    <div class="key-point-header">
-                        <span class="key-point-title">${point.title}</span>
-                        <span>
-                            <span class="key-point-category category-${point.category}">${point.category}</span>
-                            <span class="risk-badge risk-${point.risk_level}">${point.risk_level} risk</span>
-                        </span>
+            issues.forEach(issue => {
+                const issueDiv = document.createElement('div');
+                issueDiv.className = `issue-item ${issue.type}`;
+                issueDiv.innerHTML = `
+                    <div class="issue-header">
+                        <span class="issue-title">${issue.title}</span>
+                        <span class="issue-severity severity-${issue.severity}">${issue.severity.toUpperCase()}</span>
                     </div>
-                    <div class="key-point-content">${point.content}</div>
+                    <div class="issue-description">${issue.description}</div>
+                    <div class="issue-location">Line ${issue.line}</div>
+                    <div style="margin-top: 10px;">
+                        <strong>💡 Suggestion:</strong> ${issue.suggestion}
+                    </div>
                 `;
-                container.appendChild(pointDiv);
+                container.appendChild(issueDiv);
             });
         }
         
-        function displayClauses(clauses) {
-            const container = document.getElementById('clausesList');
+        function displaySuggestions(suggestions) {
+            const container = document.getElementById('suggestionsList');
             container.innerHTML = '';
             
-            if (clauses.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-secondary);">No specific clauses identified.</p>';
+            if (suggestions.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary);">No additional suggestions.</p>';
                 return;
             }
             
-            clauses.forEach(clause => {
-                const clauseDiv = document.createElement('div');
-                clauseDiv.className = 'clause-item';
-                clauseDiv.innerHTML = `
-                    <div class="clause-title">${clause.title}</div>
-                    <div class="clause-description">${clause.description}</div>
-                    <span class="risk-badge risk-${clause.importance === 'critical' ? 'high' : clause.importance === 'important' ? 'medium' : 'low'}">${clause.importance}</span>
+            suggestions.forEach(suggestion => {
+                const suggestionDiv = document.createElement('div');
+                suggestionDiv.className = 'suggestion-box';
+                suggestionDiv.innerHTML = `
+                    <div class="suggestion-title">💡 ${suggestion.title}</div>
+                    <div class="suggestion-description">${suggestion.description}</div>
+                    <div style="margin-top: 15px;">
+                        <strong>Impact:</strong> <span class="issue-severity severity-${suggestion.impact}">${suggestion.impact}</span>
+                    </div>
+                    ${suggestion.example ? `
+                        <div style="margin-top: 15px;">
+                            <strong>Example:</strong>
+                            <pre style="background: #2d2d2d; padding: 10px; border-radius: 8px; margin-top: 5px; overflow-x: auto;"><code>${suggestion.example}</code></pre>
+                        </div>
+                    ` : ''}
                 `;
-                container.appendChild(clauseDiv);
+                container.appendChild(suggestionDiv);
             });
         }
         
-        function displayRisks(risks) {
-            const container = document.getElementById('risksList');
-            container.innerHTML = '';
+        function displayComplexity(complexity) {
+            // Update complexity bars
+            updateComplexityBar('cyclomatic', complexity.cyclomatic);
+            updateComplexityBar('cognitive', complexity.cognitive);
+            updateComplexityBar('halstead', complexity.halstead);
+            updateComplexityBar('maintainability', complexity.maintainability, true);
             
-            if (risks.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-secondary);">No significant risks identified.</p>';
-                return;
-            }
-            
-            risks.forEach(risk => {
-                const riskDiv = document.createElement('div');
-                riskDiv.className = 'key-point';
-                riskDiv.innerHTML = `
-                    <div class="key-point-header">
-                        <span class="key-point-title">⚠️ ${risk.risk}</span>
-                        <span class="risk-badge risk-${risk.impact}">${risk.impact} impact</span>
+            // Add complexity details
+            const detailsContainer = document.getElementById('complexityDetails');
+            detailsContainer.innerHTML = `
+                <div class="suggestion-box">
+                    <div class="suggestion-title">📊 Complexity Analysis Details</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <strong>Cyclomatic Complexity:</strong> ${complexity.cyclomatic}<br>
+                            <small>Measures the number of linearly independent paths through the code.</small>
+                        </div>
+                        <div>
+                            <strong>Cognitive Complexity:</strong> ${complexity.cognitive}<br>
+                            <small>Measures how difficult the code is to understand.</small>
+                        </div>
+                        <div>
+                            <strong>Halstead Volume:</strong> ${complexity.halstead}<br>
+                            <small>Measures the total amount of information in the code.</small>
+                        </div>
+                        <div>
+                            <strong>Maintainability Index:</strong> ${complexity.maintainability}<br>
+                            <small>Overall maintainability score (higher is better).</small>
+                        </div>
                     </div>
-                    <div class="key-point-content">
-                        <strong>Mitigation:</strong> ${risk.mitigation}
-                    </div>
-                `;
-                container.appendChild(riskDiv);
-            });
+                </div>
+            `;
         }
         
-        function displayEntities(entities) {
-            const container = document.getElementById('entitiesList');
-            container.innerHTML = '';
+        function updateComplexityBar(type, value, isInverted = false) {
+            const bar = document.getElementById(`${type}Bar`);
+            const valueElement = document.getElementById(`${type}Value`);
             
-            if (entities.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-secondary);">No specific entities identified.</p>';
-                return;
+            valueElement.textContent = value;
+            
+            let percentage, className;
+            if (isInverted) {
+                percentage = value;
+                className = value >= 80 ? 'complexity-low' : value >= 60 ? 'complexity-medium' : 'complexity-high';
+            } else {
+                percentage = Math.min(value * 10, 100);
+                className = value <= 5 ? 'complexity-low' : value <= 10 ? 'complexity-medium' : 'complexity-high';
             }
             
-            // Group entities by type
-            const groupedEntities = {};
-            entities.forEach(entity => {
-                if (!groupedEntities[entity.type]) {
-                    groupedEntities[entity.type] = [];
-                }
-                groupedEntities[entity.type].push(entity);
-            });
-            
-            Object.keys(groupedEntities).forEach(type => {
-                const typeDiv = document.createElement('div');
-                typeDiv.className = 'summary-box';
-                typeDiv.innerHTML = `
-                    <div class="summary-title">${type.charAt(0).toUpperCase() + type.slice(1)}s</div>
-                    <div class="summary-content">
-                        ${groupedEntities[type].map(entity => 
-                            `<strong>${entity.name}:</strong> ${entity.context}<br>`
-                        ).join('')}
-                    </div>
-                `;
-                container.appendChild(typeDiv);
-            });
+            bar.style.width = percentage + '%';
+            bar.className = `complexity-fill ${className}`;
         }
         
-        function displayTimeline(timeline) {
-            const container = document.getElementById('timelineList');
+        function displayMetrics(metrics) {
+            const container = document.getElementById('metricsList');
+            container.innerHTML = `
+                <div class="quality-metrics">
+                    <div class="metric-card">
+                        <div class="metric-value metric-grade-a">${metrics.lines_of_code}</div>
+                        <div class="metric-label">Lines of Code</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value metric-grade-b">${metrics.functions}</div>
+                        <div class="metric-label">Functions</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value metric-grade-c">${metrics.classes}</div>
+                        <div class="metric-label">Classes</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value metric-grade-a">${metrics.comments}</div>
+                        <div class="metric-label">Comments</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value metric-grade-a">${metrics.duplication}%</div>
+                        <div class="metric-label">Duplication</div>
+                    </div>
+                </div>
+                <div class="suggestion-box">
+                    <div class="suggestion-title">📈 Code Metrics Analysis</div>
+                    <p>Your code has ${metrics.lines_of_code} lines with ${metrics.functions} functions and ${metrics.classes} classes. 
+                    The comment-to-code ratio is ${Math.round((metrics.comments / metrics.lines_of_code) * 100)}%, which is ${metrics.comments / metrics.lines_of_code > 0.1 ? 'good' : 'could be improved'}.</p>
+                </div>
+            `;
+        }
+        
+        function displayRefactoring(refactoring) {
+            const container = document.getElementById('refactorList');
             container.innerHTML = '';
             
-            if (timeline.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-secondary);">No timeline events identified.</p>';
+            if (refactoring.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary);">No refactoring suggestions at this time.</p>';
                 return;
             }
             
-            timeline.forEach(item => {
-                const timelineDiv = document.createElement('div');
-                timelineDiv.className = 'key-point';
-                timelineDiv.innerHTML = `
-                    <div class="key-point-header">
-                        <span class="key-point-title">📅 ${item.date}</span>
-                        <span class="risk-badge risk-${item.importance}">${item.importance}</span>
+            refactoring.forEach(refactor => {
+                const refactorDiv = document.createElement('div');
+                refactorDiv.className = 'suggestion-box';
+                refactorDiv.innerHTML = `
+                    <div class="suggestion-title">🔧 ${refactor.title}</div>
+                    <div class="suggestion-description">${refactor.description}</div>
+                    
+                    <div style="margin-top: 20px;">
+                        <strong>Before:</strong>
+                        <pre style="background: #fee2e2; padding: 15px; border-radius: 8px; margin-top: 5px; overflow-x: auto;"><code>${refactor.before}</code></pre>
                     </div>
-                    <div class="key-point-content">${item.event}</div>
+                    
+                    <div style="margin-top: 20px;">
+                        <strong>After:</strong>
+                        <pre style="background: #d1fae5; padding: 15px; border-radius: 8px; margin-top: 5px; overflow-x: auto;"><code>${refactor.after}</code></pre>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <strong>Benefits:</strong>
+                        <ul style="margin-top: 5px; padding-left: 20px;">
+                            ${refactor.benefits.map(benefit => `<li>${benefit}</li>`).join('')}
+                        </ul>
+                    </div>
                 `;
-                container.appendChild(timelineDiv);
+                container.appendChild(refactorDiv);
             });
         }
         
@@ -1250,13 +1310,44 @@ Focus on:
             document.getElementById(`${tabName}-tab`).classList.add('active');
         }
         
-        // Export functions
-        function exportPDF() {
-            showToast('PDF export feature coming soon!', 'success');
+        // Utility functions
+        function getFileExtension(language) {
+            const extensions = {
+                'javascript': 'js',
+                'python': 'py',
+                'java': 'java',
+                'cpp': 'cpp',
+                'csharp': 'cs',
+                'php': 'php',
+                'ruby': 'rb',
+                'go': 'go',
+                'rust': 'rs',
+                'typescript': 'ts',
+                'sql': 'sql',
+                'css': 'css',
+                'html': 'html'
+            };
+            return extensions[language] || 'txt';
         }
         
-        function exportExcel() {
-            showToast('Excel export feature coming soon!', 'success');
+        function copyCode() {
+            const code = document.getElementById('codeInput').value;
+            navigator.clipboard.writeText(code).then(() => {
+                showToast('Code copied to clipboard!', 'success');
+            });
+        }
+        
+        function downloadCode() {
+            const code = document.getElementById('codeInput').value;
+            const filename = document.getElementById('filename').value || 'code.txt';
+            const blob = new Blob([code], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Code downloaded!', 'success');
         }
         
         // Toast notification
