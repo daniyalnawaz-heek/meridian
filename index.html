@@ -3,184 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Chat - Premium Interface</title>
+    <title>Meridian - Digital Solutions & Healthcare Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --primary-color: #0a4d8c;
+            --secondary-color: #4a90e2;
+            --accent-color: #00c896;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --dark-bg: #0f0f23;
-            --light-bg: #ffffff;
-            --text-primary: #ffffff;
-            --text-secondary: #e0e0e0;
-            --border-color: rgba(255, 255, 255, 0.2);
-            --shadow-sm: 0 2px 4px rgba(0,0,0,0.06);
-            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
-            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
-            --shadow-xl: 0 20px 25px rgba(0,0,0,0.1);
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
-            height: 100vh;
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
             display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #00a57c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 200, 150, 0.3);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
             flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(10, 77, 140, 0.9) 0%, rgba(74, 144, 226, 0.8) 100%), url('https://picsum.photos/seed/healthcare/1920/1080.jpg') center/cover;
+            color: var(--white);
+            text-align: center;
             position: relative;
             overflow: hidden;
-            color: var(--text-primary);
         }
 
-        /* Animated background */
-        body::before {
+        .hero::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(240, 147, 251, 0.2) 0%, transparent 50%);
-            animation: float 20s ease-in-out infinite;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>');
+            animation: float 20s infinite linear;
         }
 
         @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(-20px, -20px) rotate(1deg); }
-            66% { transform: translate(20px, -10px) rotate(-1deg); }
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100px, -100px); }
         }
 
-        .main-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: rgba(15, 15, 35, 0.85);
-            backdrop-filter: blur(10px);
-            margin: 20px;
-            border-radius: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            overflow: hidden;
-            position: relative;
-            z-index: 1;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .header {
-            background: linear-gradient(135deg, rgba(15, 15, 35, 0.9) 0%, rgba(26, 26, 62, 0.7) 100%);
-            backdrop-filter: blur(20px);
-            padding: 20px 32px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-        }
-
-        .header h1 {
-            font-size: 24px;
-            font-weight: 700;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .header h1::before {
-            content: "✨";
-            font-size: 28px;
-            -webkit-text-fill-color: initial;
-        }
-
-        .controls {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .model-selector {
-            padding: 10px 16px;
-            border-radius: 12px;
-            border: 2px solid transparent;
-            background: linear-gradient(rgba(15, 15, 35, 0.8), rgba(15, 15, 35, 0.8)) padding-box,
-                        var(--primary-gradient) border-box;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-primary);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            outline: none;
-        }
-
-        .model-selector:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .new-chat-button {
-            padding: 10px 20px;
-            background: var(--primary-gradient);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: var(--shadow-md);
-        }
-
-        .new-chat-button:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .chat-container {
-            flex: 1;
-            overflow-y: auto;
-            padding: 32px;
-            max-width: 900px;
-            width: 100%;
+        .hero-content {
+            max-width: 800px;
             margin: 0 auto;
-            scroll-behavior: smooth;
+            position: relative;
+            z-index: 2;
         }
 
-        .chat-container::-webkit-scrollbar {
-            width: 8px;
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
         }
 
-        .chat-container::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
         }
 
-        .chat-container::-webkit-scrollbar-thumb {
-            background: var(--primary-gradient);
-            border-radius: 10px;
-        }
-
-        .message {
-            margin-bottom: 32px;
+        .hero-buttons {
             display: flex;
-            gap: 20px;
-            animation: slideIn 0.5s ease-out;
+            justify-content: center;
+            gap: 1rem;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
         }
 
-        @keyframes slideIn {
+        .btn-primary, .btn-secondary {
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #00a57c;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 200, 150, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(30px);
             }
             to {
                 opacity: 1;
@@ -188,840 +231,1263 @@
             }
         }
 
-        .message.user {
-            flex-direction: row-reverse;
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            background-color: var(--bg-light);
         }
 
-        .avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: white;
-            flex-shrink: 0;
-            font-size: 16px;
-            box-shadow: var(--shadow-lg);
-            position: relative;
-            overflow: hidden;
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
         }
 
-        .avatar::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
-            transform: rotate(45deg);
-            transition: all 0.5s;
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
         }
 
-        .avatar:hover::before {
-            animation: shine 0.5s ease-in-out;
-        }
-
-        @keyframes shine {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
-        .avatar.user {
-            background: var(--primary-gradient);
-        }
-
-        .avatar.assistant {
-            background: var(--accent-gradient);
-        }
-
-        .message-content {
-            max-width: 75%;
-            padding: 20px 24px;
-            border-radius: 20px;
-            line-height: 1.7;
-            word-wrap: break-word;
-            position: relative;
-            box-shadow: var(--shadow-md);
-            transition: all 0.3s ease;
-        }
-
-        .message-content:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .message.user .message-content {
-            background: var(--primary-gradient);
-            color: white;
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
-        }
-
-        .message.assistant .message-content {
-            background: linear-gradient(135deg, rgba(26, 26, 62, 0.8) 0%, rgba(15, 15, 35, 0.8) 100%);
-            color: var(--text-primary);
-            border: 1px solid rgba(102, 126, 234, 0.2);
-        }
-
-        /* Enhanced content styling */
-        .clean-content {
-            position: relative;
-        }
-
-        .clean-content h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin: 20px 0 16px 0;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-            padding-bottom: 12px;
-        }
-
-        .clean-content h1::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: var(--primary-gradient);
-            border-radius: 2px;
-        }
-
-        .clean-content h2 {
-            font-size: 24px;
-            font-weight: 600;
-            margin: 18px 0 14px 0;
-            color: var(--text-primary);
-            position: relative;
-            padding-left: 20px;
-        }
-
-        .clean-content h2::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: #667eea;
-            font-size: 20px;
-        }
-
-        .clean-content h3 {
-            font-size: 20px;
-            font-weight: 600;
-            margin: 16px 0 12px 0;
-            color: var(--text-primary);
-        }
-
-        .clean-content p {
-            margin: 12px 0;
-            color: var(--text-secondary);
-            font-size: 15px;
-            line-height: 1.8;
-        }
-
-        .clean-content ul, .clean-content ol {
-            margin: 16px 0;
-            padding-left: 28px;
-        }
-
-        .clean-content li {
-            margin: 8px 0;
-            color: var(--text-secondary);
-            position: relative;
-            padding-left: 8px;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .clean-content ul li::marker {
-            color: #667eea;
-            font-size: 18px;
-        }
-
-        .clean-content ol li::marker {
-            color: #764ba2;
-            font-weight: 600;
-        }
-
-        .clean-content code {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
-            color: #a78bfa;
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-family: 'JetBrains Mono', 'Monaco', monospace;
-            font-size: 0.9em;
-            font-weight: 500;
-            border: 1px solid rgba(167, 139, 250, 0.2);
-        }
-
-        .clean-content pre {
-            background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
-            color: #e2e8f0;
-            padding: 20px;
-            border-radius: 12px;
-            overflow-x: auto;
-            margin: 16px 0;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .clean-content pre code {
-            background: none;
-            color: inherit;
-            padding: 0;
-            border: none;
-        }
-
-        .clean-content blockquote {
-            border-left: 4px solid;
-            border-image: var(--primary-gradient) 1;
-            padding: 16px 20px;
-            margin: 16px 0;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-            color: var(--text-secondary);
-            font-style: italic;
-            border-radius: 0 12px 12px 0;
-        }
-
-        .clean-content strong {
-            font-weight: 700;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .clean-content em {
-            font-style: italic;
-            color: #a78bfa;
-        }
-
-        .clean-content a {
-            color: #a78bfa;
-            text-decoration: none;
-            font-weight: 500;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .clean-content a::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary-gradient);
-            transition: width 0.3s ease;
-        }
-
-        .clean-content a:hover::after {
-            width: 100%;
-        }
-
-        .clean-content table {
-            border-collapse: collapse;
-            width: 100%;
-            margin: 16px 0;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: var(--shadow-md);
-        }
-
-        .clean-content th, .clean-content td {
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 12px 16px;
-            text-align: left;
-        }
-
-        .clean-content th {
-            background: var(--primary-gradient);
-            color: white;
-            font-weight: 600;
-        }
-
-        .clean-content tr:nth-child(even) {
-            background: rgba(102, 126, 234, 0.1);
-        }
-
-        .input-container {
-            padding: 24px 32px;
-            background: linear-gradient(135deg, rgba(15, 15, 35, 0.9) 0%, rgba(26, 26, 62, 0.7) 100%);
-            backdrop-filter: blur(20px);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            gap: 16px;
-            max-width: 900px;
-            width: 100%;
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
             margin: 0 auto;
         }
 
-        .input-wrapper {
-            flex: 1;
-            position: relative;
+        .service-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
         }
 
-        .input-field {
-            width: 100%;
-            padding: 16px 20px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            background: rgba(15, 15, 35, 0.6);
-            border-radius: 16px;
-            font-size: 16px;
-            resize: none;
-            outline: none;
-            max-height: 120px;
-            overflow-y: auto;
-            transition: all 0.3s ease;
-            font-family: inherit;
-            box-shadow: var(--shadow-md);
-            color: var(--text-primary);
-        }
-
-        .input-field::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .input-field:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1), var(--shadow-lg);
-        }
-
-        .send-button {
-            padding: 16px 32px;
-            background: var(--primary-gradient);
-            color: white;
-            border: none;
-            border-radius: 16px;
-            font-size: 16px;
-            font-weight: 600;
+        .category-tab {
+            padding: 0.5rem 1.5rem;
+            background-color: var(--white);
+            border: 2px solid transparent;
+            border-radius: 30px;
             cursor: pointer;
             transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: var(--shadow-lg);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .category-tab:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .category-tab.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            cursor: pointer;
         }
 
-        .send-button::before {
+        .service-card::before {
             content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .send-button:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .send-button:hover:not(:disabled) {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
-        }
-
-        .send-button:active:not(:disabled) {
-            transform: translateY(-1px);
-        }
-
-        .send-button:disabled {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: var(--shadow-md);
-        }
-
-        .send-button span {
-            position: relative;
-            z-index: 1;
-        }
-
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s ease-in-out infinite;
-            position: relative;
-            z-index: 1;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .error-message {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.2) 100%);
-            color: #fca5a5;
-            padding: 20px 24px;
-            border-radius: 16px;
-            margin-bottom: 20px;
-            border-left: 4px solid #ef4444;
-            animation: shake 0.5s;
-            box-shadow: var(--shadow-md);
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-
-        .typing-indicator {
-            display: flex;
-            gap: 6px;
-            padding: 12px 0;
-        }
-
-        .typing-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--primary-gradient);
-            animation: typing 1.4s infinite;
-        }
-
-        .typing-dot:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .typing-dot:nth-child(3) {
-            animation-delay: 0.4s;
-        }
-
-        @keyframes typing {
-            0%, 60%, 100% {
-                transform: translateY(0) scale(1);
-            }
-            30% {
-                transform: translateY(-12px) scale(1.2);
-            }
-        }
-
-        .timestamp {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.5);
-            margin-top: 8px;
-            font-weight: 500;
-        }
-
-        /* Floating particles */
-        .particles {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+            transition: height 0.3s ease;
+        }
+
+        .service-card:nth-child(2n)::before {
+            background: var(--gradient-2);
+        }
+
+        .service-card:nth-child(3n)::before {
+            background: var(--gradient-3);
+        }
+
+        .service-card:nth-child(4n)::before {
+            background: var(--gradient-4);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card:hover::before {
             height: 100%;
+            opacity: 0.05;
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-1);
+            color: var(--white);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:nth-child(2n) .service-icon {
+            background: var(--gradient-2);
+        }
+
+        .service-card:nth-child(3n) .service-icon {
+            background: var(--gradient-3);
+        }
+
+        .service-card:nth-child(4n) .service-icon {
+            background: var(--gradient-4);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .service-features i {
+            color: var(--accent-color);
+            margin-right: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .service-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-link:hover {
+            transform: translateX(5px);
+        }
+
+        .service-link i {
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .service-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background-color: var(--bg-light);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+        }
+
+        /* Product Section */
+        .product {
+            padding: 5rem 5%;
+            background-color: var(--bg-light);
+        }
+
+        .product-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-image {
+            flex: 1;
+            border-radius: 10px;
             overflow: hidden;
-            pointer-events: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
 
-        .particle {
+        .product-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .product-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-content {
+            flex: 1;
+        }
+
+        .product-content h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .product-features li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-features i {
+            color: var(--accent-color);
+            margin-right: 0.8rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 5%;
+            background-color: var(--white);
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .testimonial {
+            min-width: 100%;
+            padding: 2rem;
+            background-color: var(--bg-light);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--secondary-color);
             position: absolute;
-            width: 4px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            animation: float-up 10s infinite linear;
+            top: -20px;
+            left: -20px;
+            opacity: 0.3;
         }
 
-        @keyframes float-up {
-            0% {
-                transform: translateY(100vh) translateX(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100vh) translateX(100px);
-                opacity: 0;
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background-color: var(--secondary-color);
+            transform: scale(1.2);
+        }
+
+        /* Clients Section */
+        .clients {
+            padding: 3rem 5%;
+            background-color: var(--bg-light);
+        }
+
+        .clients-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .clients h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .client-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .client-logo {
+            height: 60px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .client-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .form-container input {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            width: 300px;
+            font-size: 1rem;
+        }
+
+        .contact-info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a335d;
+            color: var(--white);
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .product-container {
+                flex-direction: column;
             }
         }
 
         @media (max-width: 768px) {
-            .main-container {
-                margin: 10px;
-                border-radius: 16px;
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 2rem;
+                transition: left 0.3s ease;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
             }
-            
-            .header {
-                padding: 16px 20px;
+
+            .nav-links.active {
+                left: 0;
             }
-            
-            .chat-container {
-                padding: 20px;
+
+            .nav-links li {
+                margin: 1rem 0;
             }
-            
-            .input-container {
-                padding: 16px 20px;
+
+            .menu-toggle {
+                display: flex;
             }
-            
-            .message-content {
-                max-width: 85%;
+
+            .hero h1 {
+                font-size: 2.2rem;
             }
-            
-            .controls {
-                gap: 8px;
+
+            .hero p {
+                font-size: 1rem;
             }
-            
-            .model-selector {
-                padding: 8px 12px;
-                font-size: 12px;
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
             }
-            
-            .new-chat-button {
-                padding: 8px 16px;
-                font-size: 12px;
+
+            .form-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .form-container input {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .client-logos {
+                gap: 2rem;
             }
         }
     </style>
 </head>
 <body>
-    
-    
-    <div class="main-container">
-        <div class="header">
-            <h1>Sascha AI</h1>
-            <div class="controls">
-                <select class="model-selector" id="modelSelector">
-                    <option value="meta-llama/llama-3.3-8b-instruct:free">🦙 Llama 3.3 8B</option>
-                    <option value="meta-llama/llama-3.1-8b-instruct:free">🦙 Llama 3.1 8B</option>
-                    <option value="meta-llama/llama-3-8b-instruct:free">🦙 Llama 3 8B</option>
-                    <option value="microsoft/wizardlm-2-8x22b:free">🧙 WizardLM-2 8x22B</option>
-                </select>
-                <button class="new-chat-button" id="newChatButton">
-                    <span>🔄</span> New Chat
-                </button>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                Meridian
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#product">Product</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+             
+               
+                <li><a href="#contact" class="cta-button">Contact Us</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Complete Digital Solutions for Modern Business</h1>
+            <p>From healthcare technology to comprehensive digital services, Meridian delivers innovative solutions that transform your business operations and accelerate growth.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary">Explore Services</a>
+                <a href="#contact" class="btn-secondary">Get Started</a>
             </div>
         </div>
+    </section>
 
-        <div class="chat-container" id="chatContainer">
-            <div class="message assistant">
-                <div class="avatar assistant">AI</div>
-                <div class="message-content">
-                    <div class="clean-content">
-                        <h1>Welcome to Your AI Assistant! 🚀</h1>
-                        <p>I'm here to help you with any questions, tasks, or creative ideas you might have. Whether you need information, want to brainstorm, or just want to chat, I'm ready to assist!</p>
-                        <p>Feel free to ask me anything - from complex problems to simple questions. Let's start our conversation! 💬</p>
-                    </div>
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Our Comprehensive Services</h2>
+            <p>End-to-end digital solutions tailored to your business needs</p>
+        </div>
+        
+        <div class="service-categories">
+            <div class="category-tab active" data-category="all">All Services</div>
+            <div class="category-tab" data-category="marketing">Digital Marketing</div>
+            <div class="category-tab" data-category="development">Development</div>
+            <div class="category-tab" data-category="ai">AI & Automation</div>
+            <div class="category-tab" data-category="data">Data & Analytics</div>
+        </div>
+
+        <div class="services-grid">
+            <!-- Digital Marketing Services -->
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-search"></i>
                 </div>
+                <h3>SEO Optimization</h3>
+                <p>Boost your online visibility and rank higher on search engines with our comprehensive SEO strategies.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Keyword Research & Analysis</li>
+                    <li><i class="fas fa-check"></i> On-page & Technical SEO</li>
+                    <li><i class="fas fa-check"></i> Content Strategy</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-pen-fancy"></i>
+                </div>
+                <h3>Content Creation</h3>
+                <p>Engaging, high-quality content that resonates with your audience and drives conversions.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Blog & Article Writing</li>
+                    <li><i class="fas fa-check"></i> Video Content Production</li>
+                    <li><i class="fas fa-check"></i> Infographics & Visuals</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <h3>Social Media Management</h3>
+                <p>Build your brand presence and engage with your audience across all social platforms.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Strategy & Planning</li>
+                    <li><i class="fas fa-check"></i> Content Scheduling</li>
+                    <li><i class="fas fa-check"></i> Community Management</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Marketing</h3>
+                <p>Reach your customers directly with targeted email campaigns that convert.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Campaign Design</li>
+                    <li><i class="fas fa-check"></i> List Management</li>
+                    <li><i class="fas fa-check"></i> Analytics & Reporting</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Marketing Strategy & Consulting</h3>
+                <p>Strategic guidance to optimize your marketing efforts and maximize ROI.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Market Analysis</li>
+                    <li><i class="fas fa-check"></i> Competitive Intelligence</li>
+                    <li><i class="fas fa-check"></i> Growth Hacking</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h3>Market Research & Analysis</h3>
+                <p>Data-driven insights to understand your market and make informed decisions.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Consumer Behavior Studies</li>
+                    <li><i class="fas fa-check"></i> Trend Analysis</li>
+                    <li><i class="fas fa-check"></i> Industry Reports</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- NEW SERVICES -->
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>SEO Content Optimization</h3>
+                <p>AI-powered on-page SEO that automatically optimizes your content for maximum search visibility and ranking performance.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> AI Content Analysis</li>
+                    <li><i class="fas fa-check"></i> Automated Keyword Optimization</li>
+                    <li><i class="fas fa-check"></i> Real-time SEO Scoring</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Competitor Analysis Reports</h3>
+                <p>AI-driven insights into your competitors' strategies, strengths, and opportunities for market advantage.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Competitive Intelligence</li>
+                    <li><i class="fas fa-check"></i> Market Position Analysis</li>
+                    <li><i class="fas fa-check"></i> Opportunity Identification</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3>Ad Campaign Creation & Management</h3>
+                <p>Automated A/B testing and optimization for maximum ROI on your advertising investments.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Automated A/B Testing</li>
+                    <li><i class="fas fa-check"></i> Performance Optimization</li>
+                    <li><i class="fas fa-check"></i> Budget Management</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="marketing">
+                <div class="service-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Marketing Strategy Generation</h3>
+                <p>AI-powered strategic planning that generates comprehensive marketing strategies tailored to your business goals.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Automated Strategy Creation</li>
+                    <li><i class="fas fa-check"></i> Goal Alignment</li>
+                    <li><i class="fas fa-check"></i> Performance Forecasting</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Development Services -->
+            <div class="service-card" data-category="development">
+                <div class="service-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Web Development</h3>
+                <p>Custom websites and web applications built with cutting-edge technologies.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Responsive Design</li>
+                    <li><i class="fas fa-check"></i> E-commerce Solutions</li>
+                    <li><i class="fas fa-check"></i> Progressive Web Apps</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="development">
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile App Development</h3>
+                <p>Native and cross-platform mobile applications for iOS and Android.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> iOS & Android Apps</li>
+                    <li><i class="fas fa-check"></i> React Native Development</li>
+                    <li><i class="fas fa-check"></i> App Store Optimization</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="development">
+                <div class="service-icon">
+                    <i class="fas fa-plug"></i>
+                </div>
+                <h3>API Integration Services</h3>
+                <p>Seamlessly connect your systems with third-party services and APIs.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> REST API Development</li>
+                    <li><i class="fas fa-check"></i> Third-party Integrations</li>
+                    <li><i class="fas fa-check"></i> API Documentation</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="development">
+                <div class="service-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <h3>Chrome Extension Development</h3>
+                <p>Custom Chrome extensions to enhance browser functionality and productivity.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Browser Extensions</li>
+                    <li><i class="fas fa-check"></i> Productivity Tools</li>
+                    <li><i class="fas fa-check"></i> Web Store Publishing</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- AI & Automation Services -->
+            <div class="service-card" data-category="ai">
+                <div class="service-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI Solutions</h3>
+                <p>Leverage artificial intelligence to automate processes and gain competitive advantages.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Machine Learning Models</li>
+                    <li><i class="fas fa-check"></i> Natural Language Processing</li>
+                    <li><i class="fas fa-check"></i> Computer Vision</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="ai">
+                <div class="service-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Chatbot Development & Training</h3>
+                <p>Intelligent chatbots that provide exceptional customer service and support.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Custom Chatbot Design</li>
+                    <li><i class="fas fa-check"></i> NLP Integration</li>
+                    <li><i class="fas fa-check"></i> Multi-platform Deployment</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card" data-category="ai">
+                <div class="service-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Automation Setup</h3>
+                <p>Streamline your workflows with intelligent automation solutions.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Workflow Automation</li>
+                    <li><i class="fas fa-check"></i> Process Optimization</li>
+                    <li><i class="fas fa-check"></i> RPA Implementation</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Data & Analytics Services -->
+            <div class="service-card" data-category="data">
+                <div class="service-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Data Analysis & Visualization</h3>
+                <p>Transform raw data into actionable insights with advanced analytics.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Data Mining</li>
+                    <li><i class="fas fa-check"></i> Dashboard Creation</li>
+                    <li><i class="fas fa-check"></i> Predictive Analytics</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
+    </section>
 
-        <div class="input-container">
-            <div class="input-wrapper">
-                <textarea 
-                    class="input-field" 
-                    id="messageInput" 
-                    placeholder="Type your message here... ✨" 
-                    rows="1"
-                ></textarea>
-            </div>
-            <button class="send-button" id="sendButton">
-                <span>Send</span>
-            </button>
+    <!-- Features Section -->
+    <section class="features" id="solutions">
+        <div class="section-header">
+            <h2>Why Choose Meridian</h2>
+            <p>Our platform offers cutting-edge solutions to address most pressing business challenges</p>
         </div>
-    </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <h3>Seamless Integration</h3>
+                <p>Connect with any system using our extensive library of APIs and integration tools.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Enterprise Security</h3>
+                <p>Bank-level encryption and compliance ensure your data remains secure.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Scalable Solutions</h3>
+                <p>Grow your business with solutions that scale with your needs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Expert Support</h3>
+                <p>24/7 support from our team of experienced professionals.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Real-time Results</h3>
+                <p>Get instant insights and make data-driven decisions faster.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3>Proven Track Record</h3>
+                <p>Trusted by hundreds of businesses worldwide.</p>
+            </div>
+        </div>
+    </section>
 
-    <script>
-        // API Configuration
-        const API_KEY = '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';
-        const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-        
-        // DOM Elements
-        const chatContainer = document.getElementById('chatContainer');
-        const messageInput = document.getElementById('messageInput');
-        const sendButton = document.getElementById('sendButton');
-        const modelSelector = document.getElementById('modelSelector');
-        const newChatButton = document.getElementById('newChatButton');
-        const particlesContainer = document.getElementById('particles');
-        
-        // State
-        let isLoading = false;
-        let conversationHistory = [
-            {
-                role: "assistant",
-                content: "<h1>Welcome to Your AI Assistant! 🚀</h1><p>I'm here to help you with any questions, tasks, or creative ideas you might have. Whether you need information, want to brainstorm, or just want to chat, I'm ready to assist!</p><p>Feel free to ask me anything - from complex problems to simple questions. Let's start our conversation! 💬</p>"
-            }
-        ];
-        
-        // Create floating particles
-        function createParticles() {
-            for (let i = 0; i < 20; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 10 + 's';
-                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
-                particlesContainer.appendChild(particle);
-            }
-        }
-        
-        createParticles();
-        
-        // Event Listeners
-        sendButton.addEventListener('click', sendMessage);
-        messageInput.addEventListener('keydown', handleKeyDown);
-        newChatButton.addEventListener('click', startNewChat);
-        
-        // Auto-resize textarea
-        messageInput.addEventListener('input', function() {
-            this.style.height = 'auto';
-            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
-        });
-        
-        function handleKeyDown(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
-            }
-        }
-        
-        function startNewChat() {
-            conversationHistory = [
-                {
-                    role: "assistant",
-                    content: "<h1>Welcome to Your AI Assistant! 🚀</h1><p>I'm here to help you with any questions, tasks, or creative ideas you might have. Whether you need information, want to brainstorm, or just want to chat, I'm ready to assist!</p><p>Feel free to ask me anything - from complex problems to simple questions. Let's start our conversation! 💬</p>"
-                }
-            ];
-            chatContainer.innerHTML = `
-                <div class="message assistant">
-                    <div class="avatar assistant">AI</div>
-                    <div class="message-content">
-                        <div class="clean-content">
-                            <h1>Welcome to Your AI Assistant! 🚀</h1>
-                            <p>I'm here to help you with any questions, tasks, or creative ideas you might have. Whether you need information, want to brainstorm, or just want to chat, I'm ready to assist!</p>
-                            <p>Feel free to ask me anything - from complex problems to simple questions. Let's start our conversation! 💬</p>
+    <!-- Product Section -->
+    <section class="product" id="product">
+        <div class="product-container">
+            <div class="product-image">
+                <img src="https://picsum.photos/seed/dashboard/600/400.jpg" alt="Meridian Dashboard">
+            </div>
+            <div class="product-content">
+                <h2>The Meridian Platform</h2>
+                <p>Our comprehensive digital platform connects all aspects of your business, from marketing to operations, creating a unified ecosystem for growth.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check-circle"></i> All-in-one business management solution</li>
+                    <li><i class="fas fa-check-circle"></i> Real-time analytics and reporting</li>
+                    <li><i class="fas fa-check-circle"></i> Customizable workflows and automation</li>
+                    <li><i class="fas fa-check-circle"></i> Secure cloud-based infrastructure</li>
+                    <li><i class="fas fa-check-circle"></i> Seamless third-party integrations</li>
+                </ul>
+                <a href="mailto:daniyal.heek@gmail.com" class="btn-primary">Schedule a Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>What Our Clients Say</h2>
+            <p>Hear from businesses that have transformed their operations with Meridian</p>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <p class="testimonial-text">Meridian has revolutionized how we manage our digital presence. The comprehensive suite of services has saved us time and increased our ROI significantly.</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/ceo1/60/60.jpg" alt="Sarah Johnson" class="author-image">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>CEO, TechStart Inc.</p>
                         </div>
                     </div>
                 </div>
-            `;
-        }
-        
-        // Enhanced markdown parser
-        function cleanMarkdown(text) {
-            let html = text;
+                <div class="testimonial">
+                    <p class="testimonial-text">The AI solutions and automation setup have transformed our operations. We've reduced manual work by 60% and improved efficiency across all departments.</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/ceo2/60/60.jpg" alt="Michael Chen" class="author-image">
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>CTO, Global Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">Outstanding service! From web development to marketing strategy, Meridian has been our trusted partner in digital transformation.</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/ceo3/60/60.jpg" alt="Emily Rodriguez" class="author-image">
+                        <div class="author-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>Marketing Director, Innovate Corp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <span class="slider-dot active" data-slide="0"></span>
+                <span class="slider-dot" data-slide="1"></span>
+                <span class="slider-dot" data-slide="2"></span>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Business?</h2>
+            <p>Join hundreds of companies using Meridian to accelerate growth and innovation</p>
+            <div class="form-container">
+                <input type="email" placeholder="Enter your email address" id="email-input">
+                <a href="#" class="btn-primary" id="submit-btn">Get Started</a>
+            </div>
+            <div class="contact-info">
+                <p>For direct inquiries, email us at:</p>
+                <p><a href="mailto:daniyal.heek@gmail.com">daniyal.heek@gmail.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>About Meridian</h3>
+                <p>Your comprehensive partner for digital transformation, offering end-to-end solutions from development to marketing.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul>
+                    <li>Web Development</li>
+                    <li>Digital Marketing</li>
+                    <li>AI Solutions</li>
+                    <li>Data Analytics</li>
+                    <li>Mobile Apps</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Solutions</h3>
+                <ul>
+                    <li>For Startup</li>
+                    <li>For Enterprise</li>
+                    <li>For Healthcare</li>
+                    <li>For E-commerce</li>
+                    <li>Custom Solutions</li>
+                </ul>
+            </div>
             
-            // Remove asterisks from bold and italic
-            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-            
-            // Headers with emojis
-            html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
-            html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
-            html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
-            
-            // Links
-            html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
-            
-            // Code blocks
-            html = html.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
-            html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-            
-            // Blockquotes
-            html = html.replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>');
-            
-            // Lists
-            html = html.replace(/^\* (.+)$/gim, '<li>$1</li>');
-            html = html.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
-            
-            html = html.replace(/^\d+\. (.+)$/gim, '<li>$1</li>');
-            
-            // Line breaks
-            html = html.replace(/\n\n/g, '</p><p>');
-            html = '<p>' + html + '</p>';
-            
-            // Clean up extra tags
-            html = html.replace(/<p><\/p>/g, '');
-            html = html.replace(/<p>(<h[1-6]>)/g, '$1');
-            html = html.replace(/(<\/h[1-6]>)<\/p>/g, '$1');
-            html = html.replace(/<p>(<ul>)/g, '$1');
-            html = html.replace(/(<\/ul>)<\/p>/g, '$1');
-            html = html.replace(/<p>(<ol>)/g, '$1');
-            html = html.replace(/(<\/ol>)<\/p>/g, '$1');
-            html = html.replace(/<p>(<blockquote>)/g, '$1');
-            html = html.replace(/(<\/blockquote>)<\/p>/g, '$1');
-            html = html.replace(/<p>(<pre>)/g, '$1');
-            html = html.replace(/(<\/pre>)<\/p>/g, '$1');
-            
-            // Remove any remaining asterisks
-            html = html.replace(/\*/g, '');
-            
-            return html;
-        }
-        
-        async function sendMessage() {
-            const message = messageInput.value.trim();
-            
-            if (!message || isLoading) return;
-            
-            // Add user message to UI
-            addMessageToUI('user', message);
-            
-            // Add to conversation history (plain text for API)
-            conversationHistory.push({ role: "user", content: message });
-            
-            // Clear input
-            messageInput.value = '';
-            messageInput.style.height = 'auto';
-            
-            // Set loading state
-            isLoading = true;
-            sendButton.disabled = true;
-            sendButton.innerHTML = '<div class="loading"></div>';
-            
-            // Show typing indicator
-            const typingId = showTypingIndicator();
-            
-            try {
-                // Call API
-                const response = await fetch(API_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${API_KEY}`
-                    },
-                    body: JSON.stringify({
-                        model: modelSelector.value,
-                        messages: conversationHistory
-                    })
-                });
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Meridian. All rights reserved. | <a href="#contact" style="color: inherit;">Contact Us</a> | <a href="#contact" style="color: inherit;">Privacy Policy</a> | <a href="#contact" style="color: inherit;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
                 
-                if (!response.ok) {
-                    throw new Error(`API request failed with status ${response.status}`);
+                document.querySelector('.nav-links').classList.remove('active');
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
                 }
+            });
+        });
+
+        // Services Category Filter
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
                 
-                const data = await response.json();
-                let assistantMessage = data.choices[0].message.content;
+                const category = this.dataset.category;
                 
-                // Clean the markdown and convert to HTML
-                const cleanHtml = cleanMarkdown(assistantMessage);
-                
-                // Remove typing indicator
-                removeTypingIndicator(typingId);
-                
-                // Add assistant message to UI with cleaned content
-                addMessageToUI('assistant', cleanHtml, true);
-                
-                // Add cleaned HTML to conversation history
-                conversationHistory.push({ role: "assistant", content: cleanHtml });
-                
-            } catch (error) {
-                console.error('Error:', error);
-                
-                // Remove typing indicator
-                removeTypingIndicator(typingId);
-                
-                // Show error message
-                showError('Failed to get a response. Please try again later.');
-            } finally {
-                // Reset loading state
-                isLoading = false;
-                sendButton.disabled = false;
-                sendButton.innerHTML = '<span>Send</span>';
-            }
+                // Filter service cards
+                serviceCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Testimonial Slider
+        const slides = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach(slide => {
+                slide.style.transform = `translateX(-${index * 100}%)`;
+            });
+            
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            dots[index].classList.add('active');
+            currentSlide = index;
         }
-        
-        function addMessageToUI(role, content, isHtml = false) {
-            const messageDiv = document.createElement('div');
-            messageDiv.className = `message ${role}`;
-            
-            const avatar = document.createElement('div');
-            avatar.className = `avatar ${role}`;
-            avatar.textContent = role === 'user' ? 'U' : 'AI';
-            
-            const messageContent = document.createElement('div');
-            messageContent.className = 'message-content';
-            
-            if (isHtml) {
-                const cleanContent = document.createElement('div');
-                cleanContent.className = 'clean-content';
-                cleanContent.innerHTML = content;
-                messageContent.appendChild(cleanContent);
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 5000);
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
             } else {
-                const cleanContent = document.createElement('div');
-                cleanContent.className = 'clean-content';
-                cleanContent.innerHTML = `<p>${content}</p>`;
-                messageContent.appendChild(cleanContent);
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Form Validation and Email Submission
+        document.getElementById('submit-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('email-input');
+            const email = emailInput.value;
+            
+            if (!email) {
+                emailInput.style.borderColor = 'red';
+                emailInput.placeholder = 'Please enter your email address';
+                return;
             }
             
-            // Add timestamp
-            const timestamp = document.createElement('div');
-            timestamp.className = 'timestamp';
-            timestamp.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            
-            messageDiv.appendChild(avatar);
-            messageDiv.appendChild(messageContent);
-            
-            chatContainer.appendChild(messageDiv);
-            
-            // Scroll to bottom
-            chatContainer.scrollTop = chatContainer.scrollHeight;
-        }
-        
-        function showTypingIndicator() {
-            const typingId = 'typing-' + Date.now();
-            const typingDiv = document.createElement('div');
-            typingDiv.className = 'message assistant';
-            typingDiv.id = typingId;
-            
-            const avatar = document.createElement('div');
-            avatar.className = 'avatar assistant';
-            avatar.textContent = 'AI';
-            
-            const typingIndicator = document.createElement('div');
-            typingIndicator.className = 'message-content';
-            typingIndicator.innerHTML = '<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
-            
-            typingDiv.appendChild(avatar);
-            typingDiv.appendChild(typingIndicator);
-            
-            chatContainer.appendChild(typingDiv);
-            chatContainer.scrollTop = chatContainer.scrollHeight;
-            
-            return typingId;
-        }
-        
-        function removeTypingIndicator(id) {
-            const typingElement = document.getElementById(id);
-            if (typingElement) {
-                typingElement.remove();
+            if (!validateEmail(email)) {
+                emailInput.style.borderColor = 'red';
+                emailInput.value = '';
+                emailInput.placeholder = 'Please enter a valid email address';
+                return;
             }
-        }
-        
-        function showError(message) {
-            const errorDiv = document.createElement('div');
-            errorDiv.className = 'error-message';
-            errorDiv.innerHTML = `
-                <strong>⚠️ Oops! Something went wrong</strong><br>
-                ${message}
-            `;
             
-            chatContainer.appendChild(errorDiv);
-            chatContainer.scrollTop = chatContainer.scrollHeight;
+            // Create mailto link with user's email
+            const subject = encodeURIComponent('Meridian Services Inquiry');
+            const body = encodeURIComponent(`Hello,\n\nI am interested in learning more about Meridian's services.\n\nMy email: ${email}\n\nPlease contact me with more information.\n\nThank you.`);
+            window.location.href = `mailto:daniyal.heek@gmail.com?subject=${subject}&body=${body}`;
             
-            // Remove error message after 5 seconds
+            // Success feedback
+            emailInput.style.borderColor = 'var(--accent-color)';
+            emailInput.value = '';
+            emailInput.placeholder = 'Opening your email client...';
+            
+            // Reset after 3 seconds
             setTimeout(() => {
-                errorDiv.remove();
-            }, 5000);
+                emailInput.style.borderColor = '';
+                emailInput.placeholder = 'Enter your email address';
+            }, 3000);
+        });
+
+        function validateEmail(email) {
+            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
         }
+
+        // Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards and service cards
+        document.querySelectorAll('.feature-card, .service-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+
+        // Add initial transition to service cards
+        serviceCards.forEach(card => {
+            card.style.transition = 'all 0.3s ease';
+        });
     </script>
 </body>
 </html>
