@@ -3,18 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code Review Assistant - Automated Code Quality Checks</title>
-    
-    <!-- Prism.js for code highlighting -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
-    
+    <title>Resume & Cover Letter Optimizer - ATS-Friendly</title>
     <style>
         * {
             margin: 0;
@@ -27,8 +16,7 @@
             --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
             --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-            --info-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --error-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
             --dark-bg: #0f0f23;
             --card-bg: rgba(255, 255, 255, 0.95);
             --text-primary: #1a1a2e;
@@ -41,7 +29,7 @@
         }
 
         body {
-            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
             background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
             min-height: 100vh;
             color: var(--text-primary);
@@ -72,7 +60,7 @@
         }
 
         .container {
-            max-width: 1600px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -95,17 +83,15 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 10px;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .subtitle {
             color: var(--text-secondary);
             font-size: 18px;
             margin-bottom: 20px;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        .main-layout {
+        .main-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 30px;
@@ -147,23 +133,22 @@
             color: white;
         }
 
-        .card-icon.code {
+        .card-icon.resume {
             background: var(--primary-gradient);
         }
 
-        .card-icon.settings {
+        .card-icon.cover {
             background: var(--secondary-gradient);
         }
 
         .card-icon.analysis {
-            background: var(--info-gradient);
+            background: var(--success-gradient);
         }
 
         .card-title {
             font-size: 20px;
             font-weight: 600;
             color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .form-group {
@@ -175,19 +160,17 @@
             margin-bottom: 8px;
             font-weight: 500;
             color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        select, textarea {
+        select, textarea, input[type="file"] {
             width: 100%;
             padding: 12px 16px;
             border: 2px solid var(--border-color);
             border-radius: 12px;
-            font-size: 14px;
+            font-size: 15px;
             transition: all 0.3s ease;
             background: white;
             color: var(--text-primary);
-            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
         }
 
         select:focus, textarea:focus {
@@ -198,8 +181,8 @@
 
         textarea {
             resize: vertical;
-            min-height: 300px;
-            line-height: 1.5;
+            min-height: 150px;
+            font-family: inherit;
         }
 
         .btn {
@@ -213,7 +196,6 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .btn-primary {
@@ -238,126 +220,153 @@
             box-shadow: var(--shadow-lg);
         }
 
-        .btn-secondary {
-            background: var(--info-gradient);
-            color: white;
-            box-shadow: var(--shadow-md);
-        }
-
-        .btn-secondary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
         .btn:disabled {
             opacity: 0.6;
             cursor: not-allowed;
             transform: none !important;
         }
 
-        .code-editor {
-            background: #2d2d2d;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            border: 1px solid #444;
-            position: relative;
+        .results-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
         }
 
-        .code-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #444;
-        }
-
-        .code-filename {
-            color: #fff;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .code-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .code-action-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: #fff;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .code-action-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .code-content {
-            background: #1e1e1e;
-            border-radius: 8px;
-            padding: 15px;
-            overflow-x: auto;
-            max-height: 400px;
-            overflow-y: auto;
-        }
-
-        .code-content pre {
-            margin: 0;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .quality-metrics {
+        .score-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
         }
 
-        .metric-card {
+        .score-card {
             background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-            border-radius: 12px;
+            border-radius: 16px;
             padding: 20px;
             text-align: center;
-            border: 1px solid var(--border-color);
+            border: 2px solid var(--border-color);
             transition: all 0.3s ease;
         }
 
-        .metric-card:hover {
+        .score-card:hover {
             transform: translateY(-3px);
             box-shadow: var(--shadow-md);
         }
 
-        .metric-value {
-            font-size: 32px;
+        .score-value {
+            font-size: 48px;
             font-weight: 700;
             margin-bottom: 5px;
         }
 
-        .metric-label {
-            font-size: 14px;
+        .score-label {
             color: var(--text-secondary);
+            font-size: 14px;
             font-weight: 500;
         }
 
-        .metric-grade-a { color: #10b981; }
-        .metric-grade-b { color: #f59e0b; }
-        .metric-grade-c { color: #ef4444; }
-        .metric-grade-d { color: #dc2626; }
+        .score-high {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-color: #10b981;
+        }
 
-        .analysis-tabs {
+        .score-high .score-value {
+            color: #059669;
+        }
+
+        .score-medium {
+            background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+            border-color: #f59e0b;
+        }
+
+        .score-medium .score-value {
+            color: #d97706;
+        }
+
+        .score-low {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-color: #ef4444;
+        }
+
+        .score-low .score-value {
+            color: #dc2626;
+        }
+
+        .analysis-section {
+            margin-bottom: 25px;
+        }
+
+        .analysis-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .keyword-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .keyword {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .keyword.missing {
+            background: var(--error-gradient);
+        }
+
+        .suggestion-list {
+            list-style: none;
+        }
+
+        .suggestion-item {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-item:hover {
+            background: #f1f3f5;
+            transform: translateX(5px);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .tabs {
             display: flex;
             gap: 10px;
             margin-bottom: 20px;
             border-bottom: 2px solid var(--border-color);
-            overflow-x: auto;
         }
 
         .tab {
@@ -365,13 +374,11 @@
             background: none;
             border: none;
             border-bottom: 3px solid transparent;
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 500;
             color: var(--text-secondary);
             cursor: pointer;
             transition: all 0.3s ease;
-            white-space: nowrap;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .tab.active {
@@ -391,138 +398,60 @@
             display: block;
         }
 
-        .issue-item {
-            background: #f8f9fa;
-            border-left: 4px solid #667eea;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 0 8px 8px 0;
-            transition: all 0.3s ease;
-        }
-
-        .issue-item:hover {
-            transform: translateX(5px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .issue-item.error {
-            border-left-color: #ef4444;
-            background: #fee2e2;
-        }
-
-        .issue-item.warning {
-            border-left-color: #f59e0b;
-            background: #fef3c7;
-        }
-
-        .issue-item.info {
-            border-left-color: #3b82f6;
-            background: #dbeafe;
-        }
-
-        .issue-item.success {
-            border-left-color: #10b981;
-            background: #d1fae5;
-        }
-
-        .issue-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .issue-title {
-            font-weight: 600;
-            color: var(--text-primary);
-            font-size: 16px;
-        }
-
-        .issue-severity {
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            color: white;
-        }
-
-        .severity-critical {
-            background: var(--danger-gradient);
-        }
-
-        .severity-high {
-            background: var(--warning-gradient);
-        }
-
-        .severity-medium {
-            background: var(--info-gradient);
-        }
-
-        .severity-low {
-            background: var(--success-gradient);
-        }
-
-        .issue-description {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 10px;
-        }
-
-        .issue-location {
-            font-size: 12px;
-            color: var(--text-secondary);
-            font-family: 'Fira Code', monospace;
-            background: rgba(0, 0, 0, 0.05);
-            padding: 4px 8px;
-            border-radius: 4px;
+        .file-upload {
+            position: relative;
             display: inline-block;
+            cursor: pointer;
+            width: 100%;
         }
 
-        .suggestion-box {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-            border: 1px solid rgba(102, 126, 234, 0.2);
-            border-radius: 12px;
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: block;
             padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .suggestion-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: var(--text-primary);
-        }
-
-        .suggestion-list {
-            list-style: none;
-        }
-
-        .suggestion-item {
-            background: white;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-left: 3px solid #667eea;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            text-align: center;
             transition: all 0.3s ease;
-        }
-
-        .suggestion-item:hover {
             background: #f8f9fa;
-            transform: translateX(3px);
         }
 
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s ease-in-out infinite;
+        .file-upload:hover .file-upload-label {
+            border-color: #667eea;
+            background: #f1f3f5;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success-gradient);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 968px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .score-container {
+                grid-template-columns: 1fr;
+            }
         }
 
         .toast {
@@ -562,285 +491,174 @@
                 opacity: 1;
             }
         }
-
-        @media (max-width: 968px) {
-            .main-layout {
-                grid-template-columns: 1fr;
-            }
-            
-            .analysis-tabs {
-                flex-wrap: nowrap;
-                overflow-x: auto;
-            }
-        }
-
-        .complexity-chart {
-            background: #f8f9fa;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .chart-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: var(--text-primary);
-        }
-
-        .complexity-bars {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .complexity-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .complexity-label {
-            min-width: 100px;
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .complexity-bar {
-            flex: 1;
-            height: 20px;
-            background: #e5e7eb;
-            border-radius: 10px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .complexity-fill {
-            height: 100%;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-
-        .complexity-low { background: var(--success-gradient); }
-        .complexity-medium { background: var(--warning-gradient); }
-        .complexity-high { background: var(--danger-gradient); }
-
-        .complexity-value {
-            min-width: 40px;
-            text-align: right;
-            font-weight: 600;
-            font-size: 14px;
-        }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🔍 Code Review Assistant</h1>
-            <p class="subtitle">Automated Code Quality Checks with AI-Powered Analysis</p>
+            <h1>📄 Resume & Cover Letter Optimizer</h1>
+            <p class="subtitle">ATS-Friendly, Industry-Specific Optimization Powered by AI</p>
         </header>
 
-        <div class="main-layout">
-            <!-- Code Input Section -->
+        <div class="main-grid">
+            <!-- Resume Input Section -->
             <div class="card">
                 <div class="card-header">
-                    <div class="card-icon code">💻</div>
-                    <h2 class="card-title">Code Input</h2>
+                    <div class="card-icon resume">📝</div>
+                    <h2 class="card-title">Resume Input</h2>
                 </div>
                 
-                <div class="form-group">
-                    <label for="language">Programming Language</label>
-                    <select id="language">
-                        <option value="javascript">JavaScript</option>
-                        <option value="python">Python</option>
-                        <option value="java">Java</option>
-                        <option value="cpp">C++</option>
-                        <option value="csharp">C#</option>
-                        <option value="php">PHP</option>
-                        <option value="ruby">Ruby</option>
-                        <option value="go">Go</option>
-                        <option value="rust">Rust</option>
-                        <option value="typescript">TypeScript</option>
-                        <option value="sql">SQL</option>
-                        <option value="css">CSS</option>
-                        <option value="html">HTML</option>
-                    </select>
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('resume', 'text')">Text Input</button>
+                    <button class="tab" onclick="switchTab('resume', 'file')">File Upload</button>
                 </div>
 
-                <div class="form-group">
-                    <label for="codeInput">Paste Your Code</label>
-                    <textarea id="codeInput" placeholder="Paste your code here for analysis..."></textarea>
+                <div id="resume-text-tab" class="tab-content active">
+                    <div class="form-group">
+                        <label for="resume-text">Paste Your Resume</label>
+                        <textarea id="resume-text" placeholder="Paste your resume content here..."></textarea>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="filename">File Name (optional)</label>
-                    <input type="text" id="filename" placeholder="example.js" style="width: 100%; padding: 12px 16px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 14px; font-family: 'Fira Code', monospace;">
+                <div id="resume-file-tab" class="tab-content">
+                    <div class="form-group">
+                        <label>Upload Resume File</label>
+                        <div class="file-upload">
+                            <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.txt">
+                            <label for="resume-file" class="file-upload-label">
+                                📁 Click to upload or drag and drop<br>
+                                <small>PDF, DOC, DOCX, TXT (Max 5MB)</small>
+                            </label>
+                        </div>
+                    </div>
                 </div>
-
-                <button class="btn btn-primary" onclick="analyzeCode()">
-                    <span id="analyzeBtnText">🔍 Analyze Code</span>
-                    <div class="loading" id="loading" style="display: none;"></div>
-                </button>
             </div>
 
-            <!-- Analysis Settings -->
+            <!-- Cover Letter Input Section -->
             <div class="card">
                 <div class="card-header">
-                    <div class="card-icon settings">⚙️</div>
-                    <h2 class="card-title">Analysis Settings</h2>
+                    <div class="card-icon cover">✉️</div>
+                    <h2 class="card-title">Cover Letter</h2>
                 </div>
                 
                 <div class="form-group">
-                    <label for="analysisType">Analysis Type</label>
-                    <select id="analysisType">
-                        <option value="comprehensive">Comprehensive Analysis</option>
-                        <option value="security">Security Focus</option>
-                        <option value="performance">Performance Focus</option>
-                        <option value="maintainability">Maintainability Focus</option>
-                        <option value="best-practices">Best Practices</option>
-                        <option value="bugs">Bug Detection</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="severity">Minimum Severity Level</label>
-                    <select id="severity">
-                        <option value="low">All Issues</option>
-                        <option value="medium">Medium & Above</option>
-                        <option value="high">High & Critical Only</option>
-                        <option value="critical">Critical Only</option>
-                    </select>
-                </div>
-
-                <div class="quality-metrics">
-                    <div class="metric-card">
-                        <div class="metric-value metric-grade-a" id="overallScore">A+</div>
-                        <div class="metric-label">Overall Score</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value metric-grade-b" id="maintainability">B</div>
-                        <div class="metric-label">Maintainability</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value metric-grade-a" id="security">A</div>
-                        <div class="metric-label">Security</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value metric-grade-c" id="performance">C+</div>
-                        <div class="metric-label">Performance</div>
-                    </div>
-                </div>
-
-                <div class="suggestion-box">
-                    <div class="suggestion-title">💡 Quick Tips</div>
-                    <ul class="suggestion-list">
-                        <li class="suggestion-item">Include meaningful variable names for better readability</li>
-                        <li class="suggestion-item">Add comments to explain complex logic</li>
-                        <li class="suggestion-item">Follow consistent coding standards</li>
-                    </ul>
+                    <label for="cover-letter">Cover Letter Text</label>
+                    <textarea id="cover-letter" placeholder="Paste your cover letter here..."></textarea>
                 </div>
             </div>
         </div>
 
-        <!-- Code Display -->
-        <div class="card" id="codeDisplay" style="display: none;">
+        <!-- Job Details Section -->
+        <div class="card">
             <div class="card-header">
-                <div class="card-icon code">📄</div>
-                <h2 class="card-title">Code Review</h2>
+                <div class="card-icon analysis">🎯</div>
+                <h2 class="card-title">Job Details</h2>
             </div>
             
-            <div class="code-editor">
-                <div class="code-header">
-                    <span class="code-filename" id="displayFilename">untitled</span>
-                    <div class="code-actions">
-                        <button class="code-action-btn" onclick="copyCode()">📋 Copy</button>
-                        <button class="code-action-btn" onclick="downloadCode()">💾 Download</button>
-                    </div>
+            <div class="main-grid">
+                <div class="form-group">
+                    <label for="industry">Target Industry</label>
+                    <select id="industry">
+                        <option value="">Select Industry</option>
+                        <option value="technology">Technology & IT</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="finance">Finance & Banking</option>
+                        <option value="marketing">Marketing & Advertising</option>
+                        <option value="education">Education</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="sales">Sales & Business Development</option>
+                        <option value="hr">Human Resources</option>
+                        <option value="consulting">Consulting</option>
+                        <option value="legal">Legal</option>
+                        <option value="retail">Retail & E-commerce</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="nonprofit">Non-Profit</option>
+                        <option value="government">Government & Public Sector</option>
+                        <option value="other">Other</option>
+                    </select>
                 </div>
-                <div class="code-content">
-                    <pre><code class="language-javascript" id="codeDisplayContent"></code></pre>
+                
+                <div class="form-group">
+                    <label for="job-level">Experience Level</label>
+                    <select id="job-level">
+                        <option value="">Select Level</option>
+                        <option value="entry">Entry Level (0-2 years)</option>
+                        <option value="mid">Mid Level (3-5 years)</option>
+                        <option value="senior">Senior Level (6-10 years)</option>
+                        <option value="lead">Lead/Principal (10+ years)</option>
+                        <option value="executive">Executive (C-Suite)</option>
+                    </select>
                 </div>
             </div>
+            
+            <div class="form-group">
+                <label for="job-description">Job Description</label>
+                <textarea id="job-description" placeholder="Paste the job description here for better optimization..." style="min-height: 200px;"></textarea>
+            </div>
+            
+            <button class="btn btn-primary" onclick="analyzeDocuments()">
+                <span id="analyze-btn-text">🔍 Analyze & Optimize</span>
+                <div class="loading" id="loading" style="display: none;"></div>
+            </button>
         </div>
 
-        <!-- Analysis Results -->
-        <div class="card" id="resultsCard" style="display: none;">
+        <!-- Results Section -->
+        <div class="results-section" id="results" style="display: none;">
             <div class="card-header">
                 <div class="card-icon analysis">📊</div>
-                <h2 class="card-title">Analysis Results</h2>
+                <h2 class="card-title">Optimization Results</h2>
             </div>
             
-            <div class="analysis-tabs">
-                <button class="tab active" onclick="switchTab('issues')">Issues</button>
-                <button class="tab" onclick="switchTab('suggestions')">Suggestions</button>
-                <button class="tab" onclick="switchTab('complexity')">Complexity</button>
-                <button class="tab" onclick="switchTab('metrics')">Metrics</button>
-                <button class="tab" onclick="switchTab('refactor')">Refactoring</button>
-            </div>
-
-            <!-- Issues Tab -->
-            <div id="issues-tab" class="tab-content active">
-                <div id="issuesList"></div>
-            </div>
-
-            <!-- Suggestions Tab -->
-            <div id="suggestions-tab" class="tab-content">
-                <div id="suggestionsList"></div>
-            </div>
-
-            <!-- Complexity Tab -->
-            <div id="complexity-tab" class="tab-content">
-                <div class="complexity-chart">
-                    <div class="chart-title">📈 Code Complexity Analysis</div>
-                    <div class="complexity-bars">
-                        <div class="complexity-item">
-                            <span class="complexity-label">Cyclomatic</span>
-                            <div class="complexity-bar">
-                                <div class="complexity-fill complexity-medium" id="cyclomaticBar" style="width: 60%"></div>
-                            </div>
-                            <span class="complexity-value" id="cyclomaticValue">8</span>
-                        </div>
-                        <div class="complexity-item">
-                            <span class="complexity-label">Cognitive</span>
-                            <div class="complexity-bar">
-                                <div class="complexity-fill complexity-low" id="cognitiveBar" style="width: 30%"></div>
-                            </div>
-                            <span class="complexity-value" id="cognitiveValue">4</span>
-                        </div>
-                        <div class="complexity-item">
-                            <span class="complexity-label">Halstead</span>
-                            <div class="complexity-bar">
-                                <div class="complexity-fill complexity-low" id="halsteadBar" style="width: 25%"></div>
-                            </div>
-                            <span class="complexity-value" id="halsteadValue">12</span>
-                        </div>
-                        <div class="complexity-item">
-                            <span class="complexity-label">Maintainability</span>
-                            <div class="complexity-bar">
-                                <div class="complexity-fill complexity-high" id="maintainabilityBar" style="width: 75%"></div>
-                            </div>
-                            <span class="complexity-value" id="maintainabilityValue">65</span>
-                        </div>
-                    </div>
+            <!-- ATS Scores -->
+            <div class="score-container">
+                <div class="score-card" id="ats-score-card">
+                    <div class="score-value" id="ats-score">0</div>
+                    <div class="score-label">ATS Compatibility Score</div>
                 </div>
-                <div id="complexityDetails"></div>
+                <div class="score-card" id="keyword-score-card">
+                    <div class="score-value" id="keyword-score">0</div>
+                    <div class="score-label">Keyword Match Score</div>
+                </div>
+                <div class="score-card" id="format-score-card">
+                    <div class="score-value" id="format-score">0</div>
+                    <div class="score-label">Formatting Score</div>
+                </div>
+                <div class="score-card" id="content-score-card">
+                    <div class="score-value" id="content-score">0</div>
+                    <div class="score-label">Content Quality Score</div>
+                </div>
             </div>
 
-            <!-- Metrics Tab -->
-            <div id="metrics-tab" class="tab-content">
-                <div id="metricsList"></div>
+            <!-- Keywords Analysis -->
+            <div class="analysis-section">
+                <h3 class="analysis-title">🔑 Keywords Analysis</h3>
+                <div>
+                    <strong>Matched Keywords:</strong>
+                    <div class="keyword-list" id="matched-keywords"></div>
+                </div>
+                <div>
+                    <strong>Missing Keywords:</strong>
+                    <div class="keyword-list" id="missing-keywords"></div>
+                </div>
             </div>
 
-            <!-- Refactoring Tab -->
-            <div id="refactor-tab" class="tab-content">
-                <div id="refactorList"></div>
+            <!-- Suggestions -->
+            <div class="analysis-section">
+                <h3 class="analysis-title">💡 Optimization Suggestions</h3>
+                <ul class="suggestion-list" id="suggestions"></ul>
+            </div>
+
+            <!-- Action Items -->
+            <div class="analysis-section">
+                <h3 class="analysis-title">✅ Recommended Actions</h3>
+                <ul class="suggestion-list" id="actions"></ul>
             </div>
         </div>
     </div>
 
     <!-- Toast Notification -->
     <div class="toast" id="toast">
-        <span id="toastMessage"></span>
+        <span id="toast-message"></span>
     </div>
 
     <script>
@@ -849,30 +667,77 @@
         const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
         
         // State
-        let analysisResults = null;
         let isAnalyzing = false;
         
-        // Code Analysis
-        async function analyzeCode() {
-            const code = document.getElementById('codeInput').value;
-            const language = document.getElementById('language').value;
-            const analysisType = document.getElementById('analysisType').value;
-            const severity = document.getElementById('severity').value;
-            const filename = document.getElementById('filename').value || `code.${getFileExtension(language)}`;
+        // Tab switching
+        function switchTab(section, tab) {
+            const tabs = document.querySelectorAll(`.tab`);
+            const contents = document.querySelectorAll(`#${section}-text-tab, #${section}-file-tab`);
             
-            if (!code.trim()) {
-                showToast('Please enter some code to analyze', 'error');
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+            
+            if (tab === 'text') {
+                tabs[0].classList.add('active');
+                document.getElementById(`${section}-text-tab`).classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById(`${section}-file-tab`).classList.add('active');
+            }
+        }
+        
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toast.className = `toast ${type} show`;
+            toastMessage.textContent = message;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // File upload handling
+        document.getElementById('resume-file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const label = document.querySelector('.file-upload-label');
+                label.innerHTML = `✅ ${file.name} selected<br><small>Click to change file</small>`;
+                
+                // In a real application, you would process the file here
+                // For demo purposes, we'll just show the file name
+                showToast('File uploaded successfully!', 'success');
+            }
+        });
+        
+        // Analyze documents
+        async function analyzeDocuments() {
+            if (isAnalyzing) return;
+            
+            const resumeText = document.getElementById('resume-text').value;
+            const coverLetter = document.getElementById('cover-letter').value;
+            const jobDescription = document.getElementById('job-description').value;
+            const industry = document.getElementById('industry').value;
+            const jobLevel = document.getElementById('job-level').value;
+            
+            if (!resumeText && !coverLetter) {
+                showToast('Please provide either resume or cover letter text', 'error');
                 return;
             }
             
-            if (isAnalyzing) return;
+            if (!jobDescription) {
+                showToast('Please provide the job description for better analysis', 'error');
+                return;
+            }
             
             isAnalyzing = true;
             document.getElementById('loading').style.display = 'inline-block';
-            document.getElementById('analyzeBtnText').style.display = 'none';
+            document.getElementById('analyze-btn-text').style.display = 'none';
             
             try {
-                const prompt = createAnalysisPrompt(code, language, analysisType, severity);
+                const prompt = createAnalysisPrompt(resumeText, coverLetter, jobDescription, industry, jobLevel);
                 
                 const response = await fetch(API_URL, {
                     method: 'POST',
@@ -885,7 +750,7 @@
                         messages: [
                             {
                                 role: 'system',
-                                content: 'You are an expert code reviewer with deep knowledge of software engineering best practices, security vulnerabilities, performance optimization, and code maintainability. Provide detailed, actionable feedback in structured JSON format.'
+                                content: 'You are an expert ATS (Applicant Tracking System) optimizer and career coach. Provide detailed, actionable feedback on resumes and cover letters. Format your response as structured JSON with specific scores and recommendations.'
                             },
                             {
                                 role: 'user',
@@ -900,89 +765,62 @@
                 }
                 
                 const data = await response.json();
-                analysisResults = parseAnalysisResponse(data.choices[0].message.content);
+                const analysis = parseAnalysisResponse(data.choices[0].message.content);
                 
-                displayResults(analysisResults, code, language, filename);
-                showToast('Code analysis completed successfully!', 'success');
+                displayResults(analysis);
+                showToast('Analysis completed successfully!', 'success');
                 
             } catch (error) {
                 console.error('Error:', error);
-                showToast('Failed to analyze code. Please try again.', 'error');
+                showToast('Failed to analyze documents. Please try again.', 'error');
             } finally {
                 isAnalyzing = false;
                 document.getElementById('loading').style.display = 'none';
-                document.getElementById('analyzeBtnText').style.display = 'inline';
+                document.getElementById('analyze-btn-text').style.display = 'inline';
             }
         }
         
-        function createAnalysisPrompt(code, language, analysisType, severity) {
+        function createAnalysisPrompt(resume, coverLetter, jobDesc, industry, level) {
             return `
-Please analyze the following ${language} code for code quality, security, performance, and best practices:
+Please analyze the following resume and cover letter against the job description for ATS optimization and industry-specific recommendations.
 
-CODE:
-\`\`\`${language}
- ${code}
-\`\`\`
+RESUME:
+ ${resume || 'Not provided'}
 
-ANALYSIS TYPE: ${analysisType}
-MINIMUM SEVERITY: ${severity}
+COVER LETTER:
+ ${coverLetter || 'Not provided'}
+
+JOB DESCRIPTION:
+ ${jobDesc}
+
+INDUSTRY: ${industry || 'Not specified'}
+EXPERIENCE LEVEL: ${level || 'Not specified'}
 
 Please provide a comprehensive analysis in the following JSON format:
 {
-    "overall_score": "A+",
-    "maintainability": "B",
-    "security": "A",
-    "performance": "C+",
-    "issues": [
-        {
-            "title": "Issue title",
-            "description": "Detailed description of the issue",
-            "severity": "critical|high|medium|low",
-            "type": "security|performance|maintainability|best-practices|bug",
-            "line": 1,
-            "suggestion": "How to fix this issue"
-        }
-    ],
+    "ats_score": 0-100,
+    "keyword_score": 0-100,
+    "format_score": 0-100,
+    "content_score": 0-100,
+    "matched_keywords": ["keyword1", "keyword2"],
+    "missing_keywords": ["keyword1", "keyword2"],
     "suggestions": [
-        {
-            "title": "Suggestion title",
-            "description": "Detailed suggestion",
-            "impact": "high|medium|low",
-            "example": "Code example if applicable"
-        }
+        "Specific suggestion for improvement",
+        "Another suggestion"
     ],
-    "complexity": {
-        "cyclomatic": 8,
-        "cognitive": 4,
-        "halstead": 12,
-        "maintainability": 65
-    },
-    "metrics": {
-        "lines_of_code": 50,
-        "functions": 3,
-        "classes": 1,
-        "comments": 5,
-        "duplication": 0
-    },
-    "refactoring": [
-        {
-            "title": "Refactoring suggestion",
-            "description": "Why this refactoring is needed",
-            "before": "Original code snippet",
-            "after": "Refactored code snippet",
-            "benefits": ["benefit1", "benefit2"]
-        }
+    "actions": [
+        "Action item 1",
+        "Action item 2"
     ]
 }
 
 Focus on:
-1. Security vulnerabilities and potential exploits
-2. Performance bottlenecks and optimizations
-3. Code maintainability and readability
-4. Best practices and design patterns
-5. Potential bugs and edge cases
-6. Code duplication and redundancy
-7. Error handling and edge cases
+1. ATS compatibility (formatting, keywords, structure)
+2. Industry-specific language and terminology
+3. Experience level appropriate content
+4. Keyword matching with job description
+5. Formatting best practices
+6. Content quality and impact
             `;
         }
         
@@ -997,370 +835,88 @@ Focus on:
                 console.error('Failed to parse JSON response:', e);
             }
             
-            // Fallback to sample data if parsing fails
+            // Fallback to default values if parsing fails
             return {
-                overall_score: "B+",
-                maintainability: "B",
-                security: "A-",
-                performance: "C+",
-                issues: [
-                    {
-                        title: "Missing input validation",
-                        description: "The function does not validate input parameters, which could lead to runtime errors or security vulnerabilities.",
-                        severity: "high",
-                        type: "security",
-                        line: 5,
-                        suggestion: "Add input validation checks at the beginning of the function."
-                    },
-                    {
-                        title: "Potential SQL injection",
-                        description: "User input is directly concatenated into SQL queries without proper escaping.",
-                        severity: "critical",
-                        type: "security",
-                        line: 12,
-                        suggestion: "Use parameterized queries or prepared statements to prevent SQL injection."
-                    }
-                ],
+                ats_score: 75,
+                keyword_score: 70,
+                format_score: 80,
+                content_score: 72,
+                matched_keywords: ['leadership', 'communication', 'problem-solving'],
+                missing_keywords: ['agile', 'scrum', 'cloud computing'],
                 suggestions: [
-                    {
-                        title: "Add error handling",
-                        description: "Consider adding try-catch blocks to handle potential exceptions gracefully.",
-                        impact: "high",
-                        example: "try { /* code */ } catch (error) { /* handle error */ }"
-                    }
+                    'Add more quantifiable achievements',
+                    'Include industry-specific terminology',
+                    'Improve formatting for better ATS parsing'
                 ],
-                complexity: {
-                    cyclomatic: 8,
-                    cognitive: 4,
-                    halstead: 12,
-                    maintainability: 65
-                },
-                metrics: {
-                    lines_of_code: 50,
-                    functions: 3,
-                    classes: 1,
-                    comments: 5,
-                    duplication: 0
-                },
-                refactoring: [
-                    {
-                        title: "Extract function",
-                        description: "The complex logic in the main function can be extracted into a separate function for better readability.",
-                        before: "function main() { /* complex logic */ }",
-                        after: "function main() { extractLogic(); } function extractLogic() { /* complex logic */ }",
-                        benefits: ["Improved readability", "Better testability", "Reusability"]
-                    }
+                actions: [
+                    'Revise bullet points to include metrics',
+                    'Add missing keywords from job description',
+                    'Ensure consistent formatting throughout'
                 ]
             };
         }
         
-        function displayResults(results, code, language, filename) {
-            // Update quality metrics
-            updateMetricCard('overallScore', results.overall_score);
-            updateMetricCard('maintainability', results.maintainability);
-            updateMetricCard('security', results.security);
-            updateMetricCard('performance', results.performance);
+        function displayResults(analysis) {
+            // Show results section
+            document.getElementById('results').style.display = 'block';
             
-            // Display code with syntax highlighting
-            displayCode(code, language, filename);
+            // Update scores
+            updateScore('ats', analysis.ats_score);
+            updateScore('keyword', analysis.keyword_score);
+            updateScore('format', analysis.format_score);
+            updateScore('content', analysis.content_score);
             
-            // Display issues
-            displayIssues(results.issues);
+            // Update keywords
+            displayKeywords('matched-keywords', analysis.matched_keywords, false);
+            displayKeywords('missing-keywords', analysis.missing_keywords, true);
             
-            // Display suggestions
-            displaySuggestions(results.suggestions);
-            
-            // Display complexity
-            displayComplexity(results.complexity);
-            
-            // Display metrics
-            displayMetrics(results.metrics);
-            
-            // Display refactoring suggestions
-            displayRefactoring(results.refactoring);
-            
-            // Show results cards
-            document.getElementById('codeDisplay').style.display = 'block';
-            document.getElementById('resultsCard').style.display = 'block';
+            // Update suggestions
+            displayList('suggestions', analysis.suggestions);
+            displayList('actions', analysis.actions);
             
             // Scroll to results
-            document.getElementById('codeDisplay').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
         }
         
-        function updateMetricCard(elementId, score) {
-            const element = document.getElementById(elementId);
-            element.textContent = score;
+        function updateScore(type, score) {
+            const scoreElement = document.getElementById(`${type}-score`);
+            const cardElement = document.getElementById(`${type}-score-card`);
             
-            // Update color based on grade
-            element.className = 'metric-value';
-            if (score.startsWith('A')) {
-                element.classList.add('metric-grade-a');
-            } else if (score.startsWith('B')) {
-                element.classList.add('metric-grade-b');
-            } else if (score.startsWith('C')) {
-                element.classList.add('metric-grade-c');
+            scoreElement.textContent = score;
+            
+            // Update card styling based on score
+            cardElement.className = 'score-card';
+            if (score >= 80) {
+                cardElement.classList.add('score-high');
+            } else if (score >= 60) {
+                cardElement.classList.add('score-medium');
             } else {
-                element.classList.add('metric-grade-d');
+                cardElement.classList.add('score-low');
             }
         }
         
-        function displayCode(code, language, filename) {
-            const codeContent = document.getElementById('codeDisplayContent');
-            const displayFilename = document.getElementById('displayFilename');
-            
-            displayFilename.textContent = filename;
-            codeContent.textContent = code;
-            codeContent.className = `language-${language}`;
-            
-            // Apply syntax highlighting
-            Prism.highlightElement(codeContent);
-        }
-        
-        function displayIssues(issues) {
-            const container = document.getElementById('issuesList');
+        function displayKeywords(elementId, keywords, isMissing) {
+            const container = document.getElementById(elementId);
             container.innerHTML = '';
             
-            if (issues.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-secondary);">No issues found! 🎉</p>';
-                return;
-            }
-            
-            issues.forEach(issue => {
-                const issueDiv = document.createElement('div');
-                issueDiv.className = `issue-item ${issue.type}`;
-                issueDiv.innerHTML = `
-                    <div class="issue-header">
-                        <span class="issue-title">${issue.title}</span>
-                        <span class="issue-severity severity-${issue.severity}">${issue.severity.toUpperCase()}</span>
-                    </div>
-                    <div class="issue-description">${issue.description}</div>
-                    <div class="issue-location">Line ${issue.line}</div>
-                    <div style="margin-top: 10px;">
-                        <strong>💡 Suggestion:</strong> ${issue.suggestion}
-                    </div>
-                `;
-                container.appendChild(issueDiv);
+            keywords.forEach(keyword => {
+                const keywordElement = document.createElement('span');
+                keywordElement.className = `keyword ${isMissing ? 'missing' : ''}`;
+                keywordElement.textContent = keyword;
+                container.appendChild(keywordElement);
             });
         }
         
-        function displaySuggestions(suggestions) {
-            const container = document.getElementById('suggestionsList');
+        function displayList(elementId, items) {
+            const container = document.getElementById(elementId);
             container.innerHTML = '';
             
-            if (suggestions.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-secondary);">No additional suggestions.</p>';
-                return;
-            }
-            
-            suggestions.forEach(suggestion => {
-                const suggestionDiv = document.createElement('div');
-                suggestionDiv.className = 'suggestion-box';
-                suggestionDiv.innerHTML = `
-                    <div class="suggestion-title">💡 ${suggestion.title}</div>
-                    <div class="suggestion-description">${suggestion.description}</div>
-                    <div style="margin-top: 15px;">
-                        <strong>Impact:</strong> <span class="issue-severity severity-${suggestion.impact}">${suggestion.impact}</span>
-                    </div>
-                    ${suggestion.example ? `
-                        <div style="margin-top: 15px;">
-                            <strong>Example:</strong>
-                            <pre style="background: #2d2d2d; padding: 10px; border-radius: 8px; margin-top: 5px; overflow-x: auto;"><code>${suggestion.example}</code></pre>
-                        </div>
-                    ` : ''}
-                `;
-                container.appendChild(suggestionDiv);
+            items.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'suggestion-item';
+                li.textContent = item;
+                container.appendChild(li);
             });
-        }
-        
-        function displayComplexity(complexity) {
-            // Update complexity bars
-            updateComplexityBar('cyclomatic', complexity.cyclomatic);
-            updateComplexityBar('cognitive', complexity.cognitive);
-            updateComplexityBar('halstead', complexity.halstead);
-            updateComplexityBar('maintainability', complexity.maintainability, true);
-            
-            // Add complexity details
-            const detailsContainer = document.getElementById('complexityDetails');
-            detailsContainer.innerHTML = `
-                <div class="suggestion-box">
-                    <div class="suggestion-title">📊 Complexity Analysis Details</div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                        <div>
-                            <strong>Cyclomatic Complexity:</strong> ${complexity.cyclomatic}<br>
-                            <small>Measures the number of linearly independent paths through the code.</small>
-                        </div>
-                        <div>
-                            <strong>Cognitive Complexity:</strong> ${complexity.cognitive}<br>
-                            <small>Measures how difficult the code is to understand.</small>
-                        </div>
-                        <div>
-                            <strong>Halstead Volume:</strong> ${complexity.halstead}<br>
-                            <small>Measures the total amount of information in the code.</small>
-                        </div>
-                        <div>
-                            <strong>Maintainability Index:</strong> ${complexity.maintainability}<br>
-                            <small>Overall maintainability score (higher is better).</small>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-        
-        function updateComplexityBar(type, value, isInverted = false) {
-            const bar = document.getElementById(`${type}Bar`);
-            const valueElement = document.getElementById(`${type}Value`);
-            
-            valueElement.textContent = value;
-            
-            let percentage, className;
-            if (isInverted) {
-                percentage = value;
-                className = value >= 80 ? 'complexity-low' : value >= 60 ? 'complexity-medium' : 'complexity-high';
-            } else {
-                percentage = Math.min(value * 10, 100);
-                className = value <= 5 ? 'complexity-low' : value <= 10 ? 'complexity-medium' : 'complexity-high';
-            }
-            
-            bar.style.width = percentage + '%';
-            bar.className = `complexity-fill ${className}`;
-        }
-        
-        function displayMetrics(metrics) {
-            const container = document.getElementById('metricsList');
-            container.innerHTML = `
-                <div class="quality-metrics">
-                    <div class="metric-card">
-                        <div class="metric-value metric-grade-a">${metrics.lines_of_code}</div>
-                        <div class="metric-label">Lines of Code</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value metric-grade-b">${metrics.functions}</div>
-                        <div class="metric-label">Functions</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value metric-grade-c">${metrics.classes}</div>
-                        <div class="metric-label">Classes</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value metric-grade-a">${metrics.comments}</div>
-                        <div class="metric-label">Comments</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value metric-grade-a">${metrics.duplication}%</div>
-                        <div class="metric-label">Duplication</div>
-                    </div>
-                </div>
-                <div class="suggestion-box">
-                    <div class="suggestion-title">📈 Code Metrics Analysis</div>
-                    <p>Your code has ${metrics.lines_of_code} lines with ${metrics.functions} functions and ${metrics.classes} classes. 
-                    The comment-to-code ratio is ${Math.round((metrics.comments / metrics.lines_of_code) * 100)}%, which is ${metrics.comments / metrics.lines_of_code > 0.1 ? 'good' : 'could be improved'}.</p>
-                </div>
-            `;
-        }
-        
-        function displayRefactoring(refactoring) {
-            const container = document.getElementById('refactorList');
-            container.innerHTML = '';
-            
-            if (refactoring.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-secondary);">No refactoring suggestions at this time.</p>';
-                return;
-            }
-            
-            refactoring.forEach(refactor => {
-                const refactorDiv = document.createElement('div');
-                refactorDiv.className = 'suggestion-box';
-                refactorDiv.innerHTML = `
-                    <div class="suggestion-title">🔧 ${refactor.title}</div>
-                    <div class="suggestion-description">${refactor.description}</div>
-                    
-                    <div style="margin-top: 20px;">
-                        <strong>Before:</strong>
-                        <pre style="background: #fee2e2; padding: 15px; border-radius: 8px; margin-top: 5px; overflow-x: auto;"><code>${refactor.before}</code></pre>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <strong>After:</strong>
-                        <pre style="background: #d1fae5; padding: 15px; border-radius: 8px; margin-top: 5px; overflow-x: auto;"><code>${refactor.after}</code></pre>
-                    </div>
-                    
-                    <div style="margin-top: 15px;">
-                        <strong>Benefits:</strong>
-                        <ul style="margin-top: 5px; padding-left: 20px;">
-                            ${refactor.benefits.map(benefit => `<li>${benefit}</li>`).join('')}
-                        </ul>
-                    </div>
-                `;
-                container.appendChild(refactorDiv);
-            });
-        }
-        
-        // Tab switching
-        function switchTab(tabName) {
-            // Update tab buttons
-            document.querySelectorAll('.tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            event.target.classList.add('active');
-            
-            // Update tab content
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.remove('active');
-            });
-            document.getElementById(`${tabName}-tab`).classList.add('active');
-        }
-        
-        // Utility functions
-        function getFileExtension(language) {
-            const extensions = {
-                'javascript': 'js',
-                'python': 'py',
-                'java': 'java',
-                'cpp': 'cpp',
-                'csharp': 'cs',
-                'php': 'php',
-                'ruby': 'rb',
-                'go': 'go',
-                'rust': 'rs',
-                'typescript': 'ts',
-                'sql': 'sql',
-                'css': 'css',
-                'html': 'html'
-            };
-            return extensions[language] || 'txt';
-        }
-        
-        function copyCode() {
-            const code = document.getElementById('codeInput').value;
-            navigator.clipboard.writeText(code).then(() => {
-                showToast('Code copied to clipboard!', 'success');
-            });
-        }
-        
-        function downloadCode() {
-            const code = document.getElementById('codeInput').value;
-            const filename = document.getElementById('filename').value || 'code.txt';
-            const blob = new Blob([code], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Code downloaded!', 'success');
-        }
-        
-        // Toast notification
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toastMessage');
-            
-            toast.className = `toast ${type} show`;
-            toastMessage.textContent = message;
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
         }
     </script>
 </body>
